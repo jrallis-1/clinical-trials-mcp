@@ -11,7 +11,7 @@ It runs locally over **stdio**, or as a stateless **Streamable HTTP** endpoint (
 
 **Live demo: https://trials.pandorapc.gr** (the page, plus the MCP endpoint at `/mcp`):
 
-- **Ask:** a Gemini agent answers your question by calling this server's tools *over MCP*. Each step shows live: tool, arguments, result, latency.
+- **Ask:** a Gemini agent answers your question by calling this server's tools _over MCP_. Each step shows live: tool, arguments, result, latency.
 - **Tools:** call any tool yourself and see the raw JSON-RPC request and response.
 - **Connect:** copy-paste config for Claude Code, Claude Desktop and Cursor.
 
