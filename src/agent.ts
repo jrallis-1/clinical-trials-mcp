@@ -99,7 +99,11 @@ export async function runAgent(o: AgentOptions): Promise<void> {
       contents,
       // on the last round tools are withheld, so the model must answer with what it has
       ...(lastRound ? {} : { tools: [{ functionDeclarations }] }),
-      generationConfig: { temperature: 0, maxOutputTokens: o.maxOutputTokens ?? 1200 },
+      generationConfig: {
+        temperature: 0,
+        maxOutputTokens: o.maxOutputTokens ?? 2048,
+        thinkingConfig: { thinkingLevel: "low" }, // thinking tokens count against the output limit
+      },
     });
     tokens += data.usageMetadata?.totalTokenCount ?? 0;
     const content = data.candidates?.[0]?.content;
