@@ -66,15 +66,19 @@ export function createApp(cfg: AppConfig): Hono {
 
   app.get("/", (c) => c.html(PAGE));
   app.get("/health", (c) => c.json({ ok: true }));
-  app.get("/info", (c) =>
-    c.json({
+  app.get("/info", (c) => {
+    const url = new URL("/mcp", c.req.url);
+    // behind a TLS-terminating proxy the app sees http; trust its forwarded protocol
+    const proto = cfg.trustProxy ? c.req.header("x-forwarded-proto") : undefined;
+    if (proto === "https" || proto === "http") url.protocol = `${proto}:`;
+    return c.json({
       ...SERVER_INFO,
-      mcp: new URL("/mcp", c.req.url).toString(),
+      mcp: url.toString(),
       tools: ["search_trials", "get_trial", "check_eligibility", "drug_label"],
       chat: Boolean(cfg.gemini),
       source: "https://github.com/jrallis-1/clinical-trials-mcp",
-    }),
-  );
+    });
+  });
 
   app.all("/mcp", async (c) => {
     if (c.req.method === "POST") {
