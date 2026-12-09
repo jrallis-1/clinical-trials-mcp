@@ -56,6 +56,16 @@ async function connectedClient(http?: HttpOptions, openFdaApiKey?: string): Prom
   return client;
 }
 
+/** A JSON-RPC reply counts as ok only without an error and without a tool-level isError. */
+async function rpcOk(res: Response): Promise<boolean> {
+  if (!res.ok) return false;
+  const body = (await res
+    .clone()
+    .json()
+    .catch(() => null)) as { error?: unknown; result?: { isError?: boolean } } | null;
+  return Boolean(body) && !body?.error && body?.result?.isError !== true;
+}
+
 export function createApp(cfg: AppConfig): Hono {
   const app = new Hono();
   const chatLimiter = new RateLimiter(cfg.chatLimits);
@@ -91,7 +101,7 @@ export function createApp(cfg: AppConfig): Hono {
   );
 
   app.get("/", (c) => {
-    events.record({ action: "page", ...requestMeta(c.req.raw.headers) });
+    events.record({ action: "page", ...requestMeta(c.req.raw.headers, ip(c.req.raw.headers)) });
     return c.html(PAGE);
   });
   app.get("/health", (c) => c.json({ ok: true }));
@@ -110,12 +120,14 @@ export function createApp(cfg: AppConfig): Hono {
   });
 
   app.all("/mcp", async (c) => {
+    let rpc: { method?: string; params?: Record<string, any> } | null = null;
     if (c.req.method === "POST") {
       // JSON-RPC batches were removed from MCP (2025-06-18); refusing them keeps one POST = one call
       const body = await c.req.raw
         .clone()
         .json()
         .catch(() => null);
+      rpc = body && typeof body === "object" && !Array.isArray(body) ? body : null;
       if (Array.isArray(body)) {
         return c.json(
           { jsonrpc: "2.0", id: null, error: { code: -32600, message: "Batch requests are not supported" } },
@@ -126,13 +138,6 @@ export function createApp(cfg: AppConfig): Hono {
       if (!limit.ok) return c.json({ error: limit.reason }, 429, { "retry-after": String(limit.retryAfterS) });
     }
     // record who connects (client name on initialize) and which tools external agents call
-    const rpc =
-      c.req.method === "POST"
-        ? ((await c.req.raw
-            .clone()
-            .json()
-            .catch(() => null)) as { method?: string; params?: Record<string, any> } | null)
-        : null;
     const started = Date.now();
     const server = createServer(cfg.http, cfg.openFdaApiKey);
     const transport = new WebStandardStreamableHTTPServerTransport({
@@ -149,8 +154,8 @@ export function createApp(cfg: AppConfig): Hono {
             ? { client: rpc.params?.clientInfo, protocol: rpc.params?.protocolVersion }
             : { tool: rpc.params?.name, args: rpc.params?.arguments },
         ms: Date.now() - started,
-        ok: res.ok,
-        ...requestMeta(c.req.raw.headers),
+        ok: await rpcOk(res),
+        ...requestMeta(c.req.raw.headers, ip(c.req.raw.headers)),
       });
     }
     return res;
@@ -199,7 +204,7 @@ export function createApp(cfg: AppConfig): Hono {
           detail: { tools, ...outcome, aborted: abort.signal.aborted },
           ms: Date.now() - started,
           ok: outcome.ok,
-          ...requestMeta(c.req.raw.headers),
+          ...requestMeta(c.req.raw.headers, ip(c.req.raw.headers)),
         });
       }
     });

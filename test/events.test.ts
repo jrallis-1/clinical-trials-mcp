@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { type AppConfig, configFromEnv, createApp } from "../src/app.js";
-import type { AppEvent } from "../src/events.js";
+import { type AppEvent, requestMeta, safeSink } from "../src/events.js";
 import { fakeFetch } from "./helpers.js";
 
 const make = (events: AppEvent[] | "throw") => {
@@ -69,5 +69,49 @@ describe("usage events", () => {
   it("a failing analytics store never breaks a request", async () => {
     const res = await make("throw").request("/", { headers });
     expect(res.status).toBe(200);
+  });
+});
+
+describe("event bounds", () => {
+  const collect = (opts = {}) => {
+    const rows: AppEvent[] = [];
+    let t = 1_000_000;
+    const sink = safeSink({ record: (e) => void rows.push(e) }, { now: () => t, ...opts });
+    return { rows, sink, tick: (ms: number) => (t += ms) };
+  };
+
+  it("rejects junk in ip and country headers", () => {
+    const meta = requestMeta(new Headers({ "x-real-ip": "1.2.3.4; whois", "cf-ipcountry": "<b>" }));
+    expect(meta.ip).toBeUndefined();
+    expect(meta.country).toBeUndefined();
+    expect(requestMeta(new Headers({ "cf-ipcountry": "gb" }), "2001:db8::1")).toMatchObject({
+      ip: "2001:db8::1",
+      country: "GB",
+    });
+  });
+
+  it("counts a page view once per IP per window and caps events per second", () => {
+    const { rows, sink, tick } = collect();
+    for (let i = 0; i < 5; i++) sink.record({ action: "page", ip: "203.0.113.7" });
+    expect(rows).toHaveLength(1);
+    tick(31 * 60_000);
+    sink.record({ action: "page", ip: "203.0.113.7" });
+    expect(rows).toHaveLength(2);
+    tick(1000);
+    for (let i = 0; i < 50; i++) sink.record({ action: "chat", question: `q${i}` });
+    expect(rows).toHaveLength(2 + 20);
+  });
+
+  it("truncates oversized details", () => {
+    const { rows, sink } = collect();
+    sink.record({ action: "mcp_tool", detail: { tool: "x", args: { blob: "a".repeat(900_000) } } });
+    expect(JSON.stringify(rows[0]!.detail).length).toBeLessThan(2100);
+    expect(rows[0]!.detail).toHaveProperty("truncated");
+  });
+
+  it("a call to an unknown tool is not recorded as ok", async () => {
+    const events: AppEvent[] = [];
+    await rpc(make(events), { jsonrpc: "2.0", id: 9, method: "tools/call", params: { name: "nope", arguments: {} } });
+    expect(events[0]).toMatchObject({ action: "mcp_tool", ok: false });
   });
 });
