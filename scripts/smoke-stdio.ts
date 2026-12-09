@@ -28,7 +28,9 @@ console.log(`  ${search.totalCount} trials; first: ${search.trials[0]?.nctId} ${
 
 const nctId = search.trials[0]?.nctId;
 const check = await call("check_eligibility", { nctId, patient: { ageYears: 58, sex: "MALE" } });
-console.log(`  verdict: ${check.verdict}; ${check.inclusionCriteria.length} inclusion / ${check.exclusionCriteria.length} exclusion criteria to review`);
+console.log(
+  `  verdict: ${check.verdict}; ${check.inclusionCriteria.length} inclusion / ${check.exclusionCriteria.length} exclusion criteria to review`,
+);
 
 const label = await call("drug_label", { name: "Ozempic", sections: ["boxed_warning"], maxCharsPerSection: 300 });
 console.log(`  ${label.brandNames[0]} (${label.genericNames[0]}), label ${label.effectiveDate}`);

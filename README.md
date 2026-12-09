@@ -13,12 +13,12 @@ It runs locally over **stdio**, or as a stateless **Streamable HTTP** endpoint o
 
 ## Tools
 
-| Tool | What it does | Example |
-|---|---|---|
-| `search_trials` | Search by condition, intervention, free text and location. Filter by status and phase. Paginated | *recruiting phase 3 trials for type 2 diabetes in Greece* |
-| `get_trial` | Full record of one study: design, interventions, primary outcomes, eligibility, sites | `NCT04280705` |
-| `check_eligibility` | Deterministic pass/fail on age, sex and healthy volunteers, plus the free-text inclusion/exclusion criteria as lists to review | *58-year-old man vs NCT07059377* |
-| `drug_label` | Selected FDA label sections for a brand or generic name. Picks the best match and lists the alternatives | *Ozempic, boxed warning* |
+| Tool                | What it does                                                                                                                   | Example                                                   |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------- |
+| `search_trials`     | Search by condition, intervention, free text and location. Filter by status and phase. Paginated                               | _recruiting phase 3 trials for type 2 diabetes in Greece_ |
+| `get_trial`         | Full record of one study: design, interventions, primary outcomes, eligibility, sites                                          | `NCT04280705`                                             |
+| `check_eligibility` | Deterministic pass/fail on age, sex and healthy volunteers, plus the free-text inclusion/exclusion criteria as lists to review | _58-year-old man vs NCT07059377_                          |
+| `drug_label`        | Selected FDA label sections for a brand or generic name. Picks the best match and lists the alternatives                       | _Ozempic, boxed warning_                                  |
 
 Every tool declares an `outputSchema` and returns `structuredContent` plus a JSON text block. Annotations mark all tools `readOnlyHint` / `openWorldHint`.
 
