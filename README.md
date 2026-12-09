@@ -7,7 +7,13 @@ An [MCP](https://modelcontextprotocol.io) server that gives AI agents (Claude Co
 - **ClinicalTrials.gov** (API v2): search studies, read one study, pre-screen a patient profile against its eligibility criteria
 - **openFDA drug labels**: FDA prescribing information sections (boxed warning, indications, contraindications, adverse reactions and more)
 
-It runs locally over **stdio**, or as a stateless **Streamable HTTP** endpoint on **Cloudflare Workers** (Hono). There are no API keys and no database. All tools are read-only.
+It runs locally over **stdio**, or as a stateless **Streamable HTTP** endpoint (Hono) on Node/Docker or Cloudflare Workers. The tools need no API keys and no database, and all of them are read-only.
+
+**Live demo: https://trials.pandorapc.gr** (the page, plus the MCP endpoint at `/mcp`):
+
+- **Ask:** a Gemini agent answers your question by calling this server's tools *over MCP*. Each step shows live: tool, arguments, result, latency.
+- **Tools:** call any tool yourself and see the raw JSON-RPC request and response.
+- **Connect:** copy-paste config for Claude Code, Claude Desktop and Cursor.
 
 > Research information, not medical advice. Eligibility results are a pre-screen; the study team makes the final decision.
 
@@ -48,6 +54,12 @@ Then ask, for example:
 
 > Find recruiting semaglutide trials for type 2 diabetes. For the first one, would a 58-year-old man pass the basic criteria? What does the Ozempic label say in its boxed warning?
 
+Run the demo page locally (the Ask tab needs `GEMINI_API_KEY` in `.env`; the Tools tab works without it):
+
+```bash
+cp .env.example .env && npm run dev:web     # http://127.0.0.1:8787
+```
+
 Try it without an LLM:
 
 ```bash
@@ -64,6 +76,18 @@ check_eligibility (193 ms)   verdict: possibly_eligible; 6 inclusion / 16 exclus
 drug_label (1587 ms)         Ozempic (SEMAGLUTIDE), label 2026-07-30
 ```
 
+## The demo agent
+
+`src/agent.ts` is a small tool-using agent, about 150 lines, with no framework:
+
+- **It is an MCP client.** It discovers tools with `tools/list` and runs them with `tools/call`, so it works unchanged against any MCP server. Each tool's JSON Schema goes to Gemini as-is (`parametersJsonSchema`); there is no hand-maintained schema adapter.
+- **Steps are bounded.** There are at most 6 tool rounds. On the last round tools are withheld, so the model must answer with what it has instead of looping.
+- **Tool errors go back to the model as data** ("not found, check the id") and the agent keeps going.
+- **The model's turn is replayed verbatim,** so Gemini's thought signatures survive multi-step tool use.
+- **Steps stream to the browser as NDJSON.** A 15 s heartbeat keeps proxies with request time limits (Cloudflare: 100 s) from cutting the stream.
+
+**Protecting a public demo:** the LLM bill is what needs protecting. `/api/chat` allows 20 questions per IP per hour and 300 per day in total; `/mcp` allows 60 calls per IP per minute. Behind a proxy, the client IP comes from `cf-connecting-ip` / `x-real-ip` (`TRUST_PROXY=1`). Limits live in memory, which suits a single instance; more instances would need Redis or proxy rules. All limits are environment variables (see `.env.example`).
+
 ## Architecture
 
 ```mermaid
@@ -73,7 +97,8 @@ flowchart LR
     AG[Any MCP agent]
   end
   CC -- stdio --> S[stdio.ts]
-  AG -- Streamable HTTP --> W[worker.ts<br/>Hono on Cloudflare Workers]
+  AG -- Streamable HTTP --> W[app.ts on Hono<br/>Node / Docker or Workers]
+  UI[Demo page] -- /api/chat --> AGT[agent.ts<br/>Gemini + MCP client] -- MCP --> F
   S --> F[createServer&#40;&#41;<br/>4 tools, zod in/out schemas]
   W --> F
   F --> T1[ctgov client] --> CT[(ClinicalTrials.gov API v2)]
@@ -85,7 +110,11 @@ flowchart LR
 src/
   server.ts            createServer(): one server definition, injected HTTP for tests
   stdio.ts             local transport
-  worker.ts            remote transport (Hono + WebStandardStreamableHTTPServerTransport, stateless)
+  app.ts               HTTP app: UI, /mcp (stateless Streamable HTTP), /api/chat, limits
+  agent.ts             Gemini tool-use loop over an MCP client
+  ratelimit.ts         per-IP sliding window + daily cap
+  ui.ts                the demo page (plain HTML/JS, no build step)
+  http.ts / worker.ts  Node and Cloudflare Workers entry points
   clients/             thin API clients that map verbose upstream JSON to small shapes
   domain/eligibility.ts  pure functions: age parsing, criteria splitting, pre-screen
   tools/               tool registration, schemas, error-to-result mapping
@@ -104,7 +133,7 @@ test/                  offline suite on recorded fixtures + opt-in live smoke te
 ## Testing
 
 ```bash
-npm test            # 37 offline tests: fixtures, in-memory MCP client, HTTP worker
+npm test            # 46 offline tests: tools, agent loop (scripted Gemini), HTTP app, rate limits
 npm run test:live   # smoke test against the real APIs
 npm run lint && npm run typecheck
 ```
@@ -114,18 +143,30 @@ npm run lint && npm run typecheck
 - The live smoke test runs on `main` and nightly, so a change in either API shows up within a day without blocking pull requests.
 - CI also bundles the Worker (`wrangler deploy --dry-run`).
 
-## Deploy (Cloudflare Workers)
+## Deploy
+
+**Docker (any VPS):**
+
+```bash
+docker build -t clinical-trials-mcp .
+docker run -p 8787:8787 --env-file .env clinical-trials-mcp     # UI on :8787, MCP on :8787/mcp
+```
+
+The live demo runs this way on a VPS behind nginx and Cloudflare, with `TRUST_PROXY=1`.
+
+**Cloudflare Workers:**
 
 ```bash
 npx wrangler login
-npm run deploy      # -> https://clinical-trials-mcp.<account>.workers.dev/mcp
+npx wrangler secret put GEMINI_API_KEY      # optional: enables the Ask tab
+npm run deploy      # -> https://clinical-trials-mcp.<account>.workers.dev
 ```
 
 Or add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` as repository secrets: the `Deploy` workflow then deploys on every push to `main` that touches `src/`.
 
 ## Roadmap
 
-- Rate limiting on the public endpoint (Workers rate-limit binding) and a short response cache (Cache API) for repeated lookups
+- A short response cache for repeated lookups
 - `find_trials_near` using study site coordinates (`geoPoint`)
 - An MCP prompt template for a "trial matching summary"
 - Evals: a small question set scoring whether an agent picks the right tool and cites the right trial (see the companion repo `hybrid-rag-evals`)

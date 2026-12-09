@@ -1,25 +1,34 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
-import { app } from "../src/worker.js";
+import { describe, expect, it } from "vitest";
+import { type AppConfig, configFromEnv, createApp } from "../src/app.js";
 import { fakeFetch } from "./helpers.js";
 
-const rpc = (body: unknown) =>
+const base = (over: Partial<AppConfig> = {}): AppConfig => ({
+  ...configFromEnv({}),
+  http: { fetch: fakeFetch(), retries: 0 },
+  ...over,
+});
+
+const rpc = (app: ReturnType<typeof createApp>, body: unknown, headers: Record<string, string> = {}) =>
   app.request("/mcp", {
     method: "POST",
-    headers: { "content-type": "application/json", accept: "application/json, text/event-stream" },
+    headers: { "content-type": "application/json", accept: "application/json, text/event-stream", ...headers },
     body: JSON.stringify(body),
   });
 
-describe("HTTP worker", () => {
-  afterEach(() => vi.unstubAllGlobals());
-
-  it("serves health and an index", async () => {
+describe("HTTP app", () => {
+  it("serves the UI, health and an index", async () => {
+    const app = createApp(base());
+    const page = await app.request("/");
+    expect(page.headers.get("content-type")).toContain("text/html");
+    expect(await page.text()).toContain("clinical-trials");
     expect(await (await app.request("/health")).json()).toEqual({ ok: true });
-    const index = (await (await app.request("http://x/")).json()) as Record<string, unknown>;
-    expect(index.mcp).toBe("http://x/mcp");
+    const info = (await (await app.request("http://x/info")).json()) as Record<string, unknown>;
+    expect(info.mcp).toBe("http://x/mcp");
+    expect(info.chat).toBe(false);
   });
 
   it("answers initialize over streamable HTTP (stateless)", async () => {
-    const res = await rpc({
+    const res = await rpc(createApp(base()), {
       jsonrpc: "2.0",
       id: 1,
       method: "initialize",
@@ -32,15 +41,32 @@ describe("HTTP worker", () => {
   });
 
   it("runs a tool call end to end", async () => {
-    vi.stubGlobal("fetch", fakeFetch());
-    const res = await rpc({
+    const res = await rpc(createApp(base()), {
       jsonrpc: "2.0",
       id: 2,
       method: "tools/call",
       params: { name: "get_trial", arguments: { nctId: "NCT04280705" } },
     });
-    expect(res.status).toBe(200);
     const body = (await res.json()) as { result: { structuredContent: { nctId: string } } };
     expect(body.result.structuredContent.nctId).toBe("NCT04280705");
+  });
+
+  it("rate limits /mcp per client IP behind a trusted proxy", async () => {
+    const app = createApp(base({ trustProxy: true, mcpLimits: { perIp: 2, windowMs: 60_000, dailyCap: 100 } }));
+    const call = (ip: string) => rpc(app, { jsonrpc: "2.0", id: 1, method: "tools/list" }, { "cf-connecting-ip": ip });
+    expect((await call("1.1.1.1")).status).toBe(200);
+    expect((await call("1.1.1.1")).status).toBe(200);
+    const limited = await call("1.1.1.1");
+    expect(limited.status).toBe(429);
+    expect(limited.headers.get("retry-after")).toBeTruthy();
+    expect((await call("2.2.2.2")).status).toBe(200); // other visitors unaffected
+  });
+
+  it("returns 503 for chat when no LLM key is configured", async () => {
+    const res = await createApp(base()).request("/api/chat", {
+      method: "POST",
+      body: JSON.stringify({ question: "hello there" }),
+    });
+    expect(res.status).toBe(503);
   });
 });
