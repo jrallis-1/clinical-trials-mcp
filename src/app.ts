@@ -14,6 +14,7 @@ import { secureHeaders } from "hono/secure-headers";
 import { stream } from "hono/streaming";
 import { type AgentEvent, type GeminiConfig, runAgent } from "./agent.js";
 import type { HttpOptions } from "./clients/http.js";
+import { type EventSink, requestMeta, safeSink } from "./events.js";
 import { clientIp, type LimitConfig, RateLimiter } from "./ratelimit.js";
 import { createServer, SERVER_INFO } from "./server.js";
 import { PAGE } from "./ui.js";
@@ -26,6 +27,8 @@ export interface AppConfig {
   /** Read the client IP from this one header only (Workers: cf-connecting-ip, set by Cloudflare). */
   ipHeader?: string;
   openFdaApiKey?: string;
+  /** Usage analytics; omitted = nothing recorded (e.g. on Workers). */
+  events?: EventSink;
   http?: HttpOptions;
   heartbeatMs?: number;
 }
@@ -57,6 +60,7 @@ export function createApp(cfg: AppConfig): Hono {
   const app = new Hono();
   const chatLimiter = new RateLimiter(cfg.chatLimits);
   const mcpLimiter = new RateLimiter(cfg.mcpLimits);
+  const events = safeSink(cfg.events);
   const ip = (headers: Headers) =>
     cfg.ipHeader ? (headers.get(cfg.ipHeader) ?? "unknown") : clientIp(headers, cfg.trustProxy);
 
@@ -86,7 +90,10 @@ export function createApp(cfg: AppConfig): Hono {
     }),
   );
 
-  app.get("/", (c) => c.html(PAGE));
+  app.get("/", (c) => {
+    events.record({ action: "page", ...requestMeta(c.req.raw.headers) });
+    return c.html(PAGE);
+  });
   app.get("/health", (c) => c.json({ ok: true }));
   app.get("/info", (c) => {
     const url = new URL("/mcp", c.req.url);
@@ -118,13 +125,35 @@ export function createApp(cfg: AppConfig): Hono {
       const limit = mcpLimiter.check(ip(c.req.raw.headers));
       if (!limit.ok) return c.json({ error: limit.reason }, 429, { "retry-after": String(limit.retryAfterS) });
     }
+    // record who connects (client name on initialize) and which tools external agents call
+    const rpc =
+      c.req.method === "POST"
+        ? ((await c.req.raw
+            .clone()
+            .json()
+            .catch(() => null)) as { method?: string; params?: Record<string, any> } | null)
+        : null;
+    const started = Date.now();
     const server = createServer(cfg.http, cfg.openFdaApiKey);
     const transport = new WebStandardStreamableHTTPServerTransport({
       sessionIdGenerator: undefined,
       enableJsonResponse: true,
     });
     await server.connect(transport);
-    return transport.handleRequest(c.req.raw);
+    const res = await transport.handleRequest(c.req.raw);
+    if (rpc?.method === "initialize" || rpc?.method === "tools/call") {
+      events.record({
+        action: rpc.method === "initialize" ? "mcp_initialize" : "mcp_tool",
+        detail:
+          rpc.method === "initialize"
+            ? { client: rpc.params?.clientInfo, protocol: rpc.params?.protocolVersion }
+            : { tool: rpc.params?.name, args: rpc.params?.arguments },
+        ms: Date.now() - started,
+        ok: res.ok,
+        ...requestMeta(c.req.raw.headers),
+      });
+    }
+    return res;
   });
 
   app.post("/api/chat", async (c) => {
@@ -142,7 +171,13 @@ export function createApp(cfg: AppConfig): Hono {
     c.header("x-accel-buffering", "no"); // nginx: do not buffer the stream
     const gemini = cfg.gemini;
     return stream(c, async (out) => {
+      const started = Date.now();
+      const tools: string[] = [];
+      let outcome: { ok: boolean; steps?: number; tokens?: number; error?: string } = { ok: false };
       const send = async (e: AgentEvent | { type: "ping" }) => {
+        if (e.type === "tool_call") tools.push(e.name);
+        if (e.type === "answer") outcome = { ok: true, steps: e.steps, tokens: e.tokens };
+        if (e.type === "error") outcome = { ok: false, error: e.message.slice(0, 200) };
         await out.write(`${JSON.stringify(e)}\n`);
       };
       // proxies (Cloudflare caps a request at 100 s without bytes) must see traffic regularly
@@ -158,6 +193,14 @@ export function createApp(cfg: AppConfig): Hono {
         await send({ type: "error", message: err instanceof Error ? err.message : String(err) });
       } finally {
         clearInterval(heartbeat);
+        events.record({
+          action: "chat",
+          question,
+          detail: { tools, ...outcome, aborted: abort.signal.aborted },
+          ms: Date.now() - started,
+          ok: outcome.ok,
+          ...requestMeta(c.req.raw.headers),
+        });
       }
     });
   });

@@ -2,10 +2,12 @@
 /** Node HTTP entry (Docker / VPS). Reads configuration from the environment. */
 import { serve } from "@hono/node-server";
 import { configFromEnv, createApp } from "./app.js";
+import { PgEventSink } from "./events-pg.js";
 
 const cfg = configFromEnv(process.env);
 const port = Number(process.env.PORT ?? 8787);
-const app = createApp(cfg);
+const analytics = process.env.ANALYTICS_DATABASE_URL;
+const app = createApp({ ...cfg, events: analytics ? new PgEventSink(analytics, "trials") : undefined });
 
 const server = serve({ fetch: app.fetch, port, hostname: process.env.HOST ?? "127.0.0.1" }, (info) => {
   console.log(
@@ -16,6 +18,7 @@ const server = serve({ fetch: app.fetch, port, hostname: process.env.HOST ?? "12
       model: cfg.gemini?.model,
       trustProxy: cfg.trustProxy,
       chatLimits: cfg.chatLimits,
+      analytics: Boolean(analytics),
     }),
   );
 });
