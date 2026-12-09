@@ -139,6 +139,10 @@ export const PAGE = /* html */ `<!DOCTYPE html>
 
 <script>
 ${TURNSTILE_CLIENT}
+  document.addEventListener("DOMContentLoaded", function () {
+    var pq = sessionStorage.getItem("pending-q");
+    if (pq) { sessionStorage.removeItem("pending-q"); var box = document.getElementById("q"); if (box) box.value = pq; }
+  });
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var EXAMPLES = [
@@ -250,7 +254,7 @@ ${TURNSTILE_CLIENT}
     var started = Date.now();
     try {
       var res = await fetch("/api/chat", { method: "POST", headers: Object.assign({ "content-type": "application/json" }, tsHeader()), body: JSON.stringify({ question: q }) });
-      if (!res.ok) { if (!/json/.test(res.headers.get("content-type") || "")) { $("ask-error").textContent = "Your session check expired. Reloading the page..."; $("ask-error").hidden = false; setTimeout(function () { location.reload(); }, 1500); return; } var err = await res.json().catch(function () { return {}; }); throw new Error(err.error || ("HTTP " + res.status)); }
+      if (!res.ok) { if (res.status === 403 && res.headers.get("cf-mitigated") === "challenge") { sessionStorage.setItem("pending-q", q); $("ask-error").textContent = "Your session check expired. Reloading the page..."; $("ask-error").hidden = false; setTimeout(function () { location.reload(); }, 1500); return; } var err = await res.json().catch(function () { return {}; }); throw new Error(err.error || ("HTTP " + res.status)); }
       var reader = res.body.getReader(), dec = new TextDecoder(), buf = "";
       while (true) {
         var chunk = await reader.read();
