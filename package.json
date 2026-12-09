@@ -1,0 +1,50 @@
+{
+  "name": "clinical-trials-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for ClinicalTrials.gov and openFDA drug labels: trial search, trial details, eligibility pre-screen, label sections. Runs over stdio or on Cloudflare Workers.",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "test": "vitest run",
+    "test:live": "vitest run test/live.test.ts --mode live",
+    "dev": "tsx src/stdio.ts",
+    "dev:http": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "inspect": "npx @modelcontextprotocol/inspector tsx src/stdio.ts"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "clinicaltrials",
+    "openfda",
+    "healthcare",
+    "cloudflare-workers"
+  ],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "hono": "^5.0.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.172.1"
+  },
+  "bin": {
+    "clinical-trials-mcp": "dist/stdio.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22"
+  }
+}

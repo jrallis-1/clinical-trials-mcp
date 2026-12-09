@@ -1,0 +1,656 @@
+{
+ "protocolSection": {
+  "identificationModule": {
+   "nctId": "NCT04280705",
+   "orgStudyIdInfo": {
+    "id": "20-0006"
+   },
+   "organization": {
+    "fullName": "National Institute of Allergy and Infectious Diseases (NIAID)",
+    "class": "NIH"
+   },
+   "briefTitle": "Adaptive COVID-19 Treatment Trial (ACTT)",
+   "officialTitle": "A Multicenter, Adaptive, Randomized Blinded Controlled Trial of the Safety and Efficacy of Investigational Therapeutics for the Treatment of COVID-19 in Hospitalized Adults"
+  },
+  "statusModule": {
+   "statusVerifiedDate": "2020-04",
+   "overallStatus": "COMPLETED",
+   "expandedAccessInfo": {
+    "hasExpandedAccess": false
+   },
+   "startDateStruct": {
+    "date": "2020-02-21",
+    "type": "ACTUAL"
+   },
+   "primaryCompletionDateStruct": {
+    "date": "2020-05-21",
+    "type": "ACTUAL"
+   },
+   "completionDateStruct": {
+    "date": "2020-05-21",
+    "type": "ACTUAL"
+   },
+   "studyFirstSubmitDate": "2020-02-20",
+   "studyFirstSubmitQcDate": "2020-02-20",
+   "studyFirstPostDateStruct": {
+    "date": "2020-02-21",
+    "type": "ACTUAL"
+   },
+   "resultsFirstSubmitDate": "2020-09-16",
+   "resultsFirstSubmitQcDate": "2020-09-22",
+   "resultsFirstPostDateStruct": {
+    "date": "2020-09-25",
+    "type": "ACTUAL"
+   },
+   "lastUpdateSubmitDate": "2022-03-09",
+   "lastUpdatePostDateStruct": {
+    "date": "2022-03-14",
+    "type": "ACTUAL"
+   }
+  },
+  "sponsorCollaboratorsModule": {
+   "responsibleParty": {
+    "type": "SPONSOR"
+   },
+   "leadSponsor": {
+    "name": "National Institute of Allergy and Infectious Diseases (NIAID)",
+    "class": "NIH"
+   }
+  },
+  "oversightModule": {
+   "isFdaRegulatedDrug": true,
+   "isFdaRegulatedDevice": false,
+   "isUsExport": false
+  },
+  "descriptionModule": {
+   "briefSummary": "This study is an adaptive, randomized, double-blind, placebo-controlled trial to evaluate the safety and efficacy of novel therapeutic agents in hospitalized adults diagnosed with COVID-19. The study is a multicenter trial that will be conducted in up to approximately 100 sites globally. The study will compare different investigational therapeutic agents to a control arm. There will be interim monitoring to introduce new arms and allow early stopping for futility, efficacy, or safety. If one therapy proves to be efficacious, then this treatment may become the control arm for comparison(s) with new experimental treatment(s). Any such change would be accompanied by an updated sample size. Because background standards of supportive care may evolve/improve over time as more is learned about successful management of COVID-19, comparisons of safety and efficacy will be based on data from concurrently randomized subjects. An independent Data and Safety Monitoring Board (DSMB) will actively monitor interim data to make recommendations about early study closure or changes to study arms. To evaluate the clinical efficacy, as assessed by time to recovery, of different investigational therapeutics as compared to the control arm.",
+   "detailedDescription": "This study is an adaptive, randomized, double-blind, placebo-controlled trial to evaluate the safety and efficacy of novel therapeutic agents in hospitalized adults diagnosed with COVID-19. The study is a multicenter trial that will be conducted in up to approximately 100 sites globally. The study will compare different investigational therapeutic agents to a control arm. There will be interim monitoring to introduce new arms and allow early stopping for futility, efficacy, or safety. If one therapy proves to be efficacious, then this treatment may become the control arm for comparison(s) with new experimental treatment(s). Any such change would be accompanied by an updated sample size. Because background standards of supportive care may evolve/improve over time as more is learned about successful management of COVID-19, comparisons of safety and efficacy will be based on data from concurrently randomized subjects. An independent Data and Safety Monitoring Board (DSMB) will actively monitor interim data to make recommendations about early study closure or changes to study arms.\n\nThe initial sample size is projected to be 572 subjects to achieve 400 subjects with a \"recovered\" status (per the primary objective). The primary analysis will be based on those subjects enrolled in order to 400 recoveries. An additional analysis of the moderate severity subgroup (those with baseline status of \"Hospitalized, requiring supplemental oxygen\" or \"Hospitalized, not requiring supplemental oxygen - requiring ongoing medical care\") is also of public health importance. Hence, enrollment will be permitted until the date of April 20, 2020 to ensure 400 recoveries and provide additional data about this important subgroup. With recent enrollment rates, the total sample size may be 600 to over 800.\n\nSubjects will be assessed daily while hospitalized. If the subjects are discharged from the hospital, they will have a study visit at Days 15, 22, and 29 as an outpatient. For discharged subjects, it is preferred that the Day 15 and 29 visits are in person to obtain safety laboratory tests and OP swab and blood (serum only) samples for secondary research as well as clinical outcome data. However, infection control or other restrictions may limit the ability of the subject to return to the clinic. In this case, Day 15 and 29 visits may be conducted by phone, and only clinical data will be obtained. The Day 22 visit does not have laboratory tests or collection of samples and may also be conducted by phone.\n\nAll subjects will undergo a series of efficacy, safety, and laboratory assessments. Safety laboratory tests and blood (serum and plasma) research samples and oropharyngeal (OP) swabs will be obtained on Days 1 (prior to infusion) and Days 3, 5, 8, and 11 (while hospitalized). OP swabs and blood (serum only) plus safety laboratory tests will be collected on Day 15 and 29 (if the subject attends an in-person visit or are still hospitalized).\n\nThe primary outcome is time to recovery by Day 29. A key secondary outcome evaluates treatment-related improvements in the 8-point ordinal scale at Day 15. As little is known about the clinical course of COVID-19, a pilot study will be used for a blinded sample size reassessment.\n\nContacts:\n\n20-0006 Central Contact\n\nTelephone: 1 (301) 7617948\n\nEmail: DMIDClinicalTrials@niaid.nih.gov"
+  },
+  "conditionsModule": {
+   "conditions": [
+    "COVID-19"
+   ],
+   "keywords": [
+    "Adaptive",
+    "COVID-19",
+    "Efficacy",
+    "Multicenter",
+    "novel coronavirus",
+    "Safety",
+    "ACTT"
+   ]
+  },
+  "designModule": {
+   "studyType": "INTERVENTIONAL",
+   "phases": [
+    "PHASE3"
+   ],
+   "designInfo": {
+    "allocation": "RANDOMIZED",
+    "interventionModel": "PARALLEL",
+    "primaryPurpose": "TREATMENT",
+    "maskingInfo": {
+     "masking": "DOUBLE",
+     "whoMasked": [
+      "PARTICIPANT",
+      "INVESTIGATOR"
+     ]
+    }
+   },
+   "enrollmentInfo": {
+    "count": 1062,
+    "type": "ACTUAL"
+   }
+  },
+  "armsInterventionsModule": {
+   "armGroups": [
+    {
+     "label": "Placebo",
+     "type": "PLACEBO_COMPARATOR",
+     "description": "200 mg of Remdesivir placebo administered intravenously on Day 1, followed by a 100 mg once-daily maintenance dose of Remdesivir placebo while hospitalized for up to a 10 days total course. n=286.",
+     "interventionNames": [
+      "Other: Placebo"
+     ]
+    },
+    {
+     "label": "Remdesivir",
+     "type": "EXPERIMENTAL",
+     "description": "200 mg of Remdesivir administered intravenously on Day 1, followed by a 100 mg once-daily maintenance dose of Remdesivir while hospitalized for up to a 10 days total course. n=286.",
+     "interventionNames": [
+      "Drug: Remdesivir"
+     ]
+    }
+   ],
+   "interventions": [
+    {
+     "type": "OTHER",
+     "name": "Placebo",
+     "description": "The supplied placebo lyophilized formulation is identical in physical appearance to the active lyophilized formulation and contains the same inactive ingredients. Alternatively, a placebo of normal saline of equal volume may be given if there are limitations on matching placebo supplies.",
+     "armGroupLabels": [
+      "Placebo"
+     ]
+    },
+    {
+     "type": "DRUG",
+     "name": "Remdesivir",
+     "description": "Drug Remdesivir is a single diastereomer monophosphoramidate prodrug designed for the intracellular delivery of a modified adenine nucleoside analog GS-441524. In addition to the active ingredient, the lyophilized formulation of Remdesivir contains the following inactive ingredients: water for injection, sulfobutylether beta-cyclodextrin sodium (SBECD), and hydrochloric acid and/or sodium hydroxide.",
+     "armGroupLabels": [
+      "Remdesivir"
+     ]
+    }
+   ]
+  },
+  "outcomesModule": {
+   "primaryOutcomes": [
+    {
+     "measure": "Time to Recovery",
+     "description": "Day of recovery is defined as the first day on which the subject satisfies one of the following three categories from the ordinal scale: 1) Hospitalized, not requiring supplemental oxygen - no longer requires ongoing medical care; 2) Not hospitalized, limitation on activities and/or requiring home oxygen; 3) Not hospitalized, no limitations on activities.",
+     "timeFrame": "Day 1 through Day 29"
+    },
+    {
+     "measure": "Time to Recovery by Race",
+     "description": "Day of recovery is defined as the first day on which the subject satisfies one of the following three categories from the ordinal scale: 1) Hospitalized, not requiring supplemental oxygen - no longer requires ongoing medical care; 2) Not hospitalized, limitation on activities and/or requiring home oxygen; 3) Not hospitalized, no limitations on activities.",
+     "timeFrame": "Day 1 through Day 29"
+    },
+    {
+     "measure": "Time to Recovery by Ethnicity",
+     "description": "Day of recovery is defined as the first day on which the subject satisfies one of the following three categories from the ordinal scale: 1) Hospitalized, not requiring supplemental oxygen - no longer requires ongoing medical care; 2) Not hospitalized, limitation on activities and/or requiring home oxygen; 3) Not hospitalized, no limitations on activities.",
+     "timeFrame": "Day 1 through Day 29"
+    },
+    {
+     "measure": "Time to Recovery by Sex",
+     "description": "Day of recovery is defined as the first day on which the subject satisfies one of the following three categories from the ordinal scale: 1) Hospitalized, not requiring supplemental oxygen - no longer requires ongoing medical care; 2) Not hospitalized, limitation on activities and/or requiring home oxygen; 3) Not hospitalized, no limitations on activities.",
+     "timeFrame": "Day 1 through Day 29"
+    }
+   ],
+   "secondaryOutcomes": [
+    {
+     "measure": "Change From Baseline in Alanine Transaminase (ALT)",
+     "description": "Blood to evaluate ALT was collected at Days 1, 3, 5, 8, and 11 while participants were inpatient, and at Days 15 and 29, with the Day 1 assessment serving as baseline. Participants who had been discharged had blood collected if infection control measures allowed for in-person visits after discharge.",
+     "timeFrame": "Days 1, 3, 5, 8, 11, 15 and 29"
+    },
+    {
+     "measure": "Change From Baseline in Aspartate Transaminase (AST)",
+     "description": "Blood to evaluate AST was collected at Days 1, 3, 5, 8, and 11 while participants were inpatient, and at Days 15 and 29, with the Day 1 assessment serving as baseline. Participants who had been discharged had blood collected if infection control measures allowed for in-person visits after discharge.",
+     "timeFrame": "Days 1, 3, 5, 8, 11, 15 and 29"
+    },
+    {
+     "measure": "Change From Baseline in Creatinine",
+     "description": "Blood to evaluate serum creatinine was collected at Days 1, 3, 5, 8, and 11 while participants were inpatient, and at Days 15 and 29, with the Day 1 assessment serving as baseline. Participants who had been discharged had blood collected if infection control measures allowed for in-person visits after discharge.",
+     "timeFrame": "Days 1, 3, 5, 8, 11, 15 and 29"
+    },
+    {
+     "measure": "Change From Baseline in Glucose",
+     "description": "Blood to evaluate serum glucose was collected at Days 1, 3, 5, 8, and 11 while participants were inpatient, and at Days 15 and 29, with the Day 1 assessment serving as baseline. Participants who had been discharged had blood collected if infection control measures allowed for in-person visits after discharge.",
+     "timeFrame": "Days 1, 3, 5, 8, 11, 15 and 29"
+    },
+    {
+     "measure": "Change From Baseline in Hemoglobin",
+     "description": "Blood to evaluate hemoglobin was collected at Days 1, 3, 5, 8, and 11 while participants were inpatient, and at Days 15 and 29, with the Day 1 assessment serving as baseline. Participants who had been discharged had blood collected if infection control measures allowed for in-person visits after discharge.",
+     "timeFrame": "Days 1, 3, 5, 8, 11, 15 and 29"
+    },
+    {
+     "measure": "Change From Baseline in Platelets",
+     "description": "Blood to evaluate platelets was collected at Days 1, 3, 5, 8, and 11 while participants were inpatient, and at Days 15 and 29, with the Day 1 assessment serving as baseline. Participants who had been discharged had blood collected if infection control measures allowed for in-person visits after discharge.",
+     "timeFrame": "Days 1, 3, 5, 8, 11, 15 and 29"
+    },
+    {
+     "measure": "Change From Baseline in Prothrombin Time (PT)",
+     "description": "Blood to evaluate PT was collected at Days 1, 3, 5, 8, and 11 while participants were inpatient, and at Days 15 and 29, with the Day 1 assessment serving as baseline. Participants who had been discharged had blood collected if infection control measures allowed for in-person visits after discharge.",
+     "timeFrame": "Days 1, 3, 5, 8, 11, 15 and 29"
+    },
+    {
+     "measure": "Change From Baseline in Total Bilirubin",
+     "description": "Blood to evaluate total bilirubin was collected at Days 1, 3, 5, 8, and 11 while participants were inpatient, and at Days 15 and 29, with the Day 1 assessment serving as baseline. Participants who had been discharged had blood collected if infection control measures allowed for in-person visits after discharge.",
+     "timeFrame": "Days 1, 3, 5, 8, 11, 15 and 29"
+    },
+    {
+     "measure": "Change From Baseline in White Blood Cell Count (WBC)",
+     "description": "Blood to evaluate WBC was collected at Days 1, 3, 5, 8, and 11 while participants were inpatient, and at Days 15 and 29, with the Day 1 assessment serving as baseline. Participants who had been discharged had blood collected if infection control measures allowed for in-person visits after discharge.",
+     "timeFrame": "Days 1, 3, 5, 8, 11, 15 and 29"
+    },
+    {
+     "measure": "Change From Baseline in Neutrophils",
+     "description": "Blood to evaluate neutrophils was collected at Days 1, 3, 5, 8, and 11 while participants were inpatient, and at Days 15 and 29, with the Day 1 assessment serving as baseline. Participants who had been discharged had blood collected if infection control measures allowed for in-person visits after discharge.",
+     "timeFrame": "Days 1, 3, 5, 8, 11, 15 and 29"
+    },
+    {
+     "measure": "Change From Baseline in Lymphocytes",
+     "description": "Blood to evaluate lymphocytes was collected at Days 1, 3, 5, 8, and 11 while participants were inpatient, and at Days 15 and 29, with the Day 1 assessment serving as baseline. Participants who had been discharged had blood collected if infection control measures allowed for in-person visits after discharge.",
+     "timeFrame": "Days 1, 3, 5, 8, 11, 15 and 29"
+    },
+    {
+     "measure": "Change From Baseline in Monocytes",
+     "description": "Blood to evaluate monocytes was collected at Days 1, 3, 5, 8, and 11 while participants were inpatient, and at Days 15 and 29, with the Day 1 assessment serving as baseline. Participants who had been discharged had blood collected if infection control measures allowed for in-person visits after discharge.",
+     "timeFrame": "Days 1, 3, 5, 8, 11, 15 and 29"
+    },
+    {
+     "measure": "Change From Baseline in Basophils",
+     "description": "Blood to evaluate basophils was collected at Days 1, 3, 5, 8, and 11 while participants were inpatient, and at Days 15 and 29, with the Day 1 assessment serving as baseline. Participants who had been discharged had blood collected if infection control measures allowed for in-person visits after discharge.",
+     "timeFrame": "Days 1, 3, 5, 8, 11, 15 and 29"
+    },
+    {
+     "measure": "Change From Baseline in Eosinophils",
+     "description": "Blood to evaluate eosinophils was collected at Days 1, 3, 5, 8, and 11 while participants were inpatient, and at Days 15 and 29, with the Day 1 assessment serving as baseline. Participants who had been discharged had blood collected if infection control measures allowed for in-person visits after discharge.",
+     "timeFrame": "Days 1, 3, 5, 8, 11, 15 and 29"
+    },
+    {
+     "measure": "Change in National Early Warning Score (NEWS) From Baseline",
+     "description": "The NEW score has demonstrated an ability to discriminate patients at risk of poor outcomes. This score is based on 7 clinical parameters (respiration rate, oxygen saturation, any supplemental oxygen, temperature, systolic blood pressure, heart rate, level of consciousness). The NEW Score is being used as an efficacy measure. The minimum score is 0, representing the better outcome, and the maximum value is 19, representing the worse outcome.",
+     "timeFrame": "Days 1, 3, 5, 8, 11, 15, 22, and 29"
+    },
+    {
+     "measure": "Percentage of Participants at Each Clinical Status Using Ordinal Scale at Day 1",
+     "description": "The ordinal scale is an assessment of the clinical status at the first assessment of a given study day. The scale is as follows: 8) Death; 7) Hospitalized, on invasive mechanical ventilation or extracorporeal membrane oxygenation (ECMO); 6) Hospitalized, on non-invasive ventilation or high flow oxygen devices; 5) Hospitalized, requiring supplemental oxygen; 4) Hospitalized, not requiring supplemental oxygen - requiring ongoing medical care (COVID-19 related or otherwise); 3) Hospitalized, not requiring supplemental oxygen - no longer requires ongoing medical care; 2) Not hospitalized, limitation on activities and/or requiring home oxygen; 1) Not hospitalized, no limitations on activities.",
+     "timeFrame": "Day 1"
+    },
+    {
+     "measure": "Percentage of Participants at Each Clinical Status Using Ordinal Scale at Day 3",
+     "description": "The ordinal scale is an assessment of the clinical status at the first assessment of a given study day. The scale is as follows: 8) Death; 7) Hospitalized, on invasive mechanical ventilation or extracorporeal membrane oxygenation (ECMO); 6) Hospitalized, on non-invasive ventilation or high flow oxygen devices; 5) Hospitalized, requiring supplemental oxygen; 4) Hospitalized, not requiring supplemental oxygen - requiring ongoing medical care (COVID-19 related or otherwise); 3) Hospitalized, not requiring supplemental oxygen - no longer requires ongoing medical care; 2) Not hospitalized, limitation on activities and/or requiring home oxygen; 1) Not hospitalized, no limitations on activities.",
+     "timeFrame": "Day 3"
+    },
+    {
+     "measure": "Percentage of Participants at Each Clinical Status Using Ordinal Scale at Day 5",
+     "description": "The ordinal scale is an assessment of the clinical status at the first assessment of a given study day. The scale is as follows: 8) Death; 7) Hospitalized, on invasive mechanical ventilation or extracorporeal membrane oxygenation (ECMO); 6) Hospitalized, on non-invasive ventilation or high flow oxygen devices; 5) Hospitalized, requiring supplemental oxygen; 4) Hospitalized, not requiring supplemental oxygen - requiring ongoing medical care (COVID-19 related or otherwise); 3) Hospitalized, not requiring supplemental oxygen - no longer requires ongoing medical care; 2) Not hospitalized, limitation on activities and/or requiring home oxygen; 1) Not hospitalized, no limitations on activities.",
+     "timeFrame": "Day 5"
+    },
+    {
+     "measure": "Percentage of Participants at Each Clinical Status Using Ordinal Scale at Day 8",
+     "description": "The ordinal scale is an assessment of the clinical status at the first assessment of a given study day. The scale is as follows: 8) Death; 7) Hospitalized, on invasive mechanical ventilation or extracorporeal membrane oxygenation (ECMO); 6) Hospitalized, on non-invasive ventilation or high flow oxygen devices; 5) Hospitalized, requiring supplemental oxygen; 4) Hospitalized, not requiring supplemental oxygen - requiring ongoing medical care (COVID-19 related or otherwise); 3) Hospitalized, not requiring supplemental oxygen - no longer requires ongoing medical care; 2) Not hospitalized, limitation on activities and/or requiring home oxygen; 1) Not hospitalized, no limitations on activities.",
+     "timeFrame": "Day 8"
+    },
+    {
+     "measure": "Percentage of Participants at Each Clinical Status Using Ordinal Scale at Day 11",
+     "description": "The ordinal scale is an assessment of the clinical status at the first assessment of a given study day. The scale is as follows: 8) Death; 7) Hospitalized, on invasive mechanical ventilation or extracorporeal membrane oxygenation (ECMO); 6) Hospitalized, on non-invasive ventilation or high flow oxygen devices; 5) Hospitalized, requiring supplemental oxygen; 4) Hospitalized, not requiring supplemental oxygen - requiring ongoing medical care (COVID-19 related or otherwise); 3) Hospitalized, not requiring supplemental oxygen - no longer requires ongoing medical care; 2) Not hospitalized, limitation on activities and/or requiring home oxygen; 1) Not hospitalized, no limitations on activities.",
+     "timeFrame": "Day 11"
+    },
+    {
+     "measure": "Percentage of Participants at Each Clinical Status Using Ordinal Scale at Day 15",
+     "description": "The ordinal scale is an assessment of the clinical status at the first assessment of a given study day. The scale is as follows: 8) Death; 7) Hospitalized, on invasive mechanical ventilation or extracorporeal membrane oxygenation (ECMO); 6) Hospitalized, on non-invasive ventilation or high flow oxygen devices; 5) Hospitalized, requiring supplemental oxygen; 4) Hospitalized, not requiring supplemental oxygen - requiring ongoing medical care (COVID-19 related or otherwise); 3) Hospitalized, not requiring supplemental oxygen - no longer requires ongoing medical care; 2) Not hospitalized, limitation on activities and/or requiring home oxygen; 1) Not hospitalized, no limitations on activities.",
+     "timeFrame": "Day 15"
+    },
+    {
+     "measure": "Percentage of Participants at Each Clinical Status Using Ordinal Scale at Day 22",
+     "description": "The ordinal scale is an assessment of the clinical status at the first assessment of a given study day. The scale is as follows: 8) Death; 7) Hospitalized, on invasive mechanical ventilation or extracorporeal membrane oxygenation (ECMO); 6) Hospitalized, on non-invasive ventilation or high flow oxygen devices; 5) Hospitalized, requiring supplemental oxygen; 4) Hospitalized, not requiring supplemental oxygen - requiring ongoing medical care (COVID-19 related or otherwise); 3) Hospitalized, not requiring supplemental oxygen - no longer requires ongoing medical care; 2) Not hospitalized, limitation on activities and/or requiring home oxygen; 1) Not hospitalized, no limitations on activities.",
+     "timeFrame": "Day 22"
+    },
+    {
+     "measure": "Percentage of Participants at Each Clinical Status Using Ordinal Scale at Day 29",
+     "description": "The ordinal scale is an assessment of the clinical status at the first assessment of a given study day. The scale is as follows: 8) Death; 7) Hospitalized, on invasive mechanical ventilation or extracorporeal membrane oxygenation (ECMO); 6) Hospitalized, on non-invasive ventilation or high flow oxygen devices; 5) Hospitalized, requiring supplemental oxygen; 4) Hospitalized, not requiring supplemental oxygen - requiring ongoing medical care (COVID-19 related or otherwise); 3) Hospitalized, not requiring supplemental oxygen - no longer requires ongoing medical care; 2) Not hospitalized, limitation on activities and/or requiring home oxygen; 1) Not hospitalized, no limitations on activities.",
+     "timeFrame": "Day 29"
+    },
+    {
+     "measure": "Percentage of Participants Reporting Grade 3 and 4 Clinical and/or Laboratory Adverse Events (AEs)",
+     "description": "Grade 3 AEs are defined as events that interrupt usual activities of daily living, or significantly affects clinical status, or may require intensive therapeutic intervention. Severe events are usually incapacitating. Grade 4 AEs are defined as events that are potentially life threatening.",
+     "timeFrame": "Day 1 through Day 29"
+    },
+    {
+     "measure": "Percentage of Participants Reporting Serious Adverse Events (SAEs)",
+     "description": "An SAE is defined as an AE or suspected adverse reaction is considered serious if, in the view of either the investigator or the sponsor, it results in death, a life-threatening AE, inpatient hospitalization or prolongation of existing hospitalization, a persistent or significant incapacity or substantial disruption of the ability to conduct normal life functions, or a congenital anomaly/birth defect.",
+     "timeFrame": "Day 1 through Day 29"
+    },
+    {
+     "measure": "Percentage of Participants Discontinued or Temporarily Suspended From Investigational Therapeutics",
+     "description": "Participants may have been discontinued from investigational therapeutics due to discharge or death. The halting or slowing of the infusion for any reason was collected, as was missed doses in the series of 10 doses.",
+     "timeFrame": "Day 1 through Day 10"
+    },
+    {
+     "measure": "Duration of Hospitalization",
+     "description": "Duration of hospitalization was determined two ways. The first includes imputations for participants who died. The second method is restricted to participants who did not die.",
+     "timeFrame": "Day 1 through Day 29"
+    },
+    {
+     "measure": "Duration of New Non-invasive Ventilation or High Flow Oxygen Use",
+     "description": "Duration of new non-invasive ventilation or high flow oxygen use was measured in days among participants who were not on non-invasive ventilation or high-flow oxygen use at baseline, determined two ways. The first includes imputations for participants who died. The second method is restricted to participants who did not die",
+     "timeFrame": "Day 1 through Day 29"
+    },
+    {
+     "measure": "Duration of New Oxygen Use",
+     "description": "Duration of new oxygen use was measured in days among participants who were not on oxygen at baseline, determined two ways. The first includes imputations for participants who died. The second method is restricted to participants who did not die\n\n.",
+     "timeFrame": "Day 1 through Day 29"
+    },
+    {
+     "measure": "Duration of New Ventilator or Extracorporeal Membrane Oxygenation (ECMO) Use",
+     "description": "Duration of new ventilator or ECMO use was measured in days among participants who were not on a ventilator or ECMO at baseline, determined two ways. The first includes imputations for participants who died. The second method is restricted to participants who did not die",
+     "timeFrame": "Day 1 through Day 29"
+    },
+    {
+     "measure": "Percentage of Participants Requiring New Non-invasive Ventilation or High-flow Oxygen Use",
+     "description": "New non-invasive ventilation or high-flow oxygen use was determined as the percentage of subject not on non-invasive ventilation or high-flow oxygen at baseline.",
+     "timeFrame": "Day 1 through Day 29"
+    },
+    {
+     "measure": "Percentage of Participants Requiring New Oxygen Use",
+     "description": "The percentage of participants requiring new oxygen use was determined as the percentage of participants not requiring oxygen at baseline",
+     "timeFrame": "Day 1 through Day 29"
+    },
+    {
+     "measure": "Percentage of Participants Requiring New Ventilator or Extracorporeal Membrane Oxygenation (ECMO) Use",
+     "description": "The percentage of participants requiring new ventilator or ECMO use was determined as the percentage not on a ventilator or ECMO at baseline",
+     "timeFrame": "Day 1 through Day 29"
+    },
+    {
+     "measure": "Mean Change in the Ordinal Scale",
+     "description": "The ordinal scale is an assessment of the clinical status at the first assessment of a given study day. The scale is as follows: 8) Death; 7) Hospitalized, on invasive mechanical ventilation or extracorporeal membrane oxygenation (ECMO); 6) Hospitalized, on non-invasive ventilation or high flow oxygen devices; 5) Hospitalized, requiring supplemental oxygen; 4) Hospitalized, not requiring supplemental oxygen - requiring ongoing medical care (COVID-19 related or otherwise); 3) Hospitalized, not requiring supplemental oxygen - no longer requires ongoing medical care; 2) Not hospitalized, limitation on activities and/or requiring home oxygen; 1) Not hospitalized, no limitations on activities. A positive change indicates a worsening and a negative change is an improvement.",
+     "timeFrame": "Day 1, 3, 5, 8, 11, 15, 22, and 29"
+    },
+    {
+     "measure": "14-day Participant Mortality",
+     "description": "The mortality rate was determined as the proportion of participants who died by study Day 15.",
+     "timeFrame": "Day 1 through Day 15"
+    },
+    {
+     "measure": "29-day Participant Mortality",
+     "description": "The mortality rate was determined as the proportion of participants who died by study Day 29.",
+     "timeFrame": "Day 1 through Day 29"
+    },
+    {
+     "measure": "Time to an Improvement by at Least One Category Using an Ordinal Scale",
+     "description": "The ordinal scale is an assessment of the clinical status at the first assessment of a given study day. The scale is as follows: 8) Death; 7) Hospitalized, on invasive mechanical ventilation or extracorporeal membrane oxygenation (ECMO); 6) Hospitalized, on non-invasive ventilation or high flow oxygen devices; 5) Hospitalized, requiring supplemental oxygen; 4) Hospitalized, not requiring supplemental oxygen - requiring ongoing medical care (COVID-19 related or otherwise); 3) Hospitalized, not requiring supplemental oxygen - no longer requires ongoing medical care; 2) Not hospitalized, limitation on activities and/or requiring home oxygen; 1) Not hospitalized, no limitations on activities. Time to improvement by at least one category was determined for each participant",
+     "timeFrame": "Day 1 through Day 29"
+    },
+    {
+     "measure": "Time to an Improvement of at Least Two Categories Using an Ordinal Scale",
+     "description": "The ordinal scale is an assessment of the clinical status at the first assessment of a given study day. The scale is as follows: 1) Death; 2) Hospitalized, on invasive mechanical ventilation or extracorporeal membrane oxygenation (ECMO); 3) Hospitalized, on non-invasive ventilation or high flow oxygen devices; 4) Hospitalized, requiring supplemental oxygen; 5) Hospitalized, not requiring supplemental oxygen - requiring ongoing medical care (COVID-19 related or otherwise); 6) Hospitalized, not requiring supplemental oxygen - no longer requires ongoing medical care; 7) Not hospitalized, limitation on activities and/or requiring home oxygen; 8) Not hospitalized, no limitations on activities. Time to improvement by at least two categories was determined for each participant",
+     "timeFrame": "Day 1 through Day 29"
+    },
+    {
+     "measure": "Time to Discharge or to a NEWS of 2 or Less and Maintained for 24 Hours, Whichever Occurs First",
+     "description": "The NEW score has demonstrated an ability to discriminate patients at risk of poor outcomes. This score is based on 7 clinical parameters (respiration rate, oxygen saturation, any supplemental oxygen, temperature, systolic blood pressure, heart rate, level of consciousness). The NEW Score is being used as an efficacy measure. The minimum score is 0, representing the better outcome, and the maximum value is 19, representing the worse outcome. The time to discharge or a NEWS of less than or equal to 2 was determined for each participant.",
+     "timeFrame": "Day 1 through Day 29"
+    }
+   ]
+  },
+  "eligibilityModule": {
+   "eligibilityCriteria": "Inclusion Criteria:\n\n1. Admitted to a hospital with symptoms suggestive of COVID-19 infection.\n2. Subject (or legally authorized representative) provides informed consent prior to initiation of any study procedures.\n3. Subject (or legally authorized representative) understands and agrees to comply with planned study procedures.\n4. Male or non-pregnant female adult \\> / = 18 years of age at time of enrollment.\n5. Has laboratory-confirmed SARS-CoV-2 infection as determined by polymerase chain reaction (PCR) or other commercial or public health assay in any specimen, as documented by either or the following:\n\n   1. PCR positive in sample collected \\< 72 hours prior to randomization; OR\n\n      Exclusion Criteria:\n   2. PCR positive in sample collected \\>/= 72 hours prior to randomization, documented inability to obtain a repeat sample (e.g. due to lack of testing supplies, limited testing capacity, results taking \\>24 hours, etc.) AND progressive disease suggestive of ongoing SARS-CoV-2 infection.\n6. Illness of any duration, and at least one of the following:\n\n   1. Radiographic infiltrates by imaging (chest x-ray, CT scan, etc.), OR\n   2. SpO2 \\< / = 94% on room air, OR\n   3. Requiring supplemental oxygen, OR\n   4. Requiring mechanical ventilation.\n7. Women of childbearing potential must agree to either abstinence or use at least one primary form of contraception not including hormonal contraception from the time of screening through Day 29.\n8. Agrees to not participate in another clinical trial for the treatment of COVID-19 or SARS-CoV-2 through Day 29.\n\nExclusion Criteria:\n\n1. Alanine Transaminase (ALT) or Aspartate Transaminase (AST) \\> 5 times the upper limit of normal.\n2. Estimated glomerular filtration rate (eGFR) \\< 30 ml/min (including patients receiving hemodialysis or hemofiltration).\n3. Pregnancy or breast feeding.\n4. Anticipated discharge from the hospital or transfer to another hospital which is not a study site within 72 hours.\n5. Allergy to any study medication.",
+   "healthyVolunteers": false,
+   "sex": "ALL",
+   "minimumAge": "18 Years",
+   "maximumAge": "99 Years",
+   "stdAges": [
+    "ADULT",
+    "OLDER_ADULT"
+   ]
+  },
+  "contactsLocationsModule": {
+   "locations": [
+    {
+     "facility": "University of Alabama at Birmingham School of Medicine - Infectious Disease",
+     "city": "Birmingham",
+     "state": "Alabama",
+     "zip": "35233",
+     "country": "United States",
+     "geoPoint": {
+      "lat": 33.52066,
+      "lon": -86.80249
+     }
+    },
+    {
+     "facility": "University of California San Diego Health - Jacobs Medical Center",
+     "city": "La Jolla",
+     "state": "California",
+     "zip": "29037",
+     "country": "United States",
+     "geoPoint": {
+      "lat": 32.84727,
+      "lon": -117.2742
+     }
+    },
+    {
+     "facility": "University of California Los Angeles Medical Center - Westwood Clinic",
+     "city": "Los Angeles",
+     "state": "California",
+     "zip": "90095",
+     "country": "United States",
+     "geoPoint": {
+      "lat": 34.05223,
+      "lon": -118.24368
+     }
+    },
+    {
+     "facility": "University of California Irvine Medical Center - Infectious Disease",
+     "city": "Orange",
+     "state": "California",
+     "zip": "92868-3298",
+     "country": "United States",
+     "geoPoint": {
+      "lat": 33.78779,
+      "lon": -117.85311
+     }
+    },
+    {
+     "facility": "VA Palo Alto Health Care System - Infectious Diseases",
+     "city": "Palo Alto",
+     "state": "California",
+     "zip": "94304-1207",
+     "country": "United States",
+     "geoPoint": {
+      "lat": 37.44188,
+      "lon": -122.14302
+     }
+    },
+    {
+     "facility": "University of California Davis Medical Center - Internal Medicine - Infectious Disease",
+     "city": "Sacramento",
+     "state": "California",
+     "zip": "95817-1460",
+     "country": "United States",
+     "geoPoint": {
+      "lat": 38.58157,
+      "lon": -121.4944
+     }
+    },
+    {
+     "facility": "Naval Medical Center San Diego - Infectious Disease Clinic",
+     "city": "San Diego",
+     "state": "California",
+     "zip": "92314",
+     "country": "United States",
+     "geoPoint": {
+      "lat": 32.71571,
+      "lon": -117.16472
+     }
+    },
+    {
+     "facility": "University of California San Francisco - Zuckerberg San Francisco General Hospital - Division of Human Immunodeficiency Virus, Infectious Disease, and Global Medicine",
+     "city": "San Francisco",
+     "state": "California",
+     "zip": "94110-2859",
+     "country": "United States",
+     "geoPoint": {
+      "lat": 37.77493,
+      "lon": -122.41942
+     }
+    },
+    {
+     "facility": "Stanford University - Stanford Hospital and Clinics - Pediatrics - Infectious Diseases",
+     "city": "Stanford",
+     "state": "California",
+     "zip": "94305-2200",
+     "country": "United States",
+     "geoPoint": {
+      "lat": 37.42411,
+      "lon": -122.16608
+     }
+    },
+    {
+     "facility": "Cedars Sinai Medical Center",
+     "city": "West Hollywood",
+     "state": "California",
+     "zip": "90048-1804",
+     "country": "United States",
+     "geoPoint": {
+      "lat": 34.09001,
+      "lon": -118.36174
+     }
+    },
+    {
+     "facility": "Denver Health Division of Hospital Medicine - Main Campus",
+     "city": "Denver",
+     "state": "Colorado",
+     "zip": "80204",
+     "country": "United States",
+     "geoPoint": {
+      "lat": 39.73915,
+      "lon": -104.9847
+     }
+    },
+    {
+     "facility": "Emory Vaccine Center - The Hope Clinic",
+     "city": "Decatur",
+     "state": "Georgia",
+     "zip": "30030-1705",
+     "country": "United States",
+     "geoPoint": {
+      "lat": 33.77483,
+      "lon": -84.29631
+     }
+    },
+    {
+     "facility": "Northwestern Hospital - Infectious Disease",
+     "city": "Chicago",
+     "state": "Illinois",
+     "zip": "60611-2908",
+     "country": "United States",
+     "geoPoint": {
+      "lat": 41.85003,
+      "lon": -87.65005
+     }
+    },
+    {
+     "facility": "University of Illinois at Chicago College of Medicine - Division of Infectious Diseases",
+     "city": "Chicago",
+     "state": "Illinois",
+     "zip": "60612",
+     "country": "United States",
+     "geoPoint": {
+      "lat": 41.85003,
+      "lon": -87.65005
+     }
+    },
+    {
+     "facility": "Southeast Louisiana Veterans Health Care System - Section of Infectious Diseases",
+     "city": "New Orleans",
+     "state": "Louisiana",
+     "zip": "70119",
+     "country": "United States",
+     "geoPoint": {
+      "lat": 29.95465,
+      "lon": -90.07507
+     }
+    },
+    {
+     "facility": "University of Maryland School of Medicine - Center for Vaccine Development - Baltimore",
+     "city": "Baltimore",
+     "state": "Maryland",
+     "zip": "21201-1509",
+     "country": "United States",
+     "geoPoint": {
+      "lat": 39.29038,
+      "lon": -76.61219
+     }
+    },
+    {
+     "facility": "Johns Hopkins Hospital - Medicine - Infectious Diseases",
+     "city": "Baltimore",
+     "state": "Maryland",
+     "zip": "21287-0005",
+     "country": "United States",
+     "geoPoint": {
+      "lat": 39.29038,
+      "lon": -76.61219
+     }
+    },
+    {
+     "facility": "Walter Reed National Military Medical Center",
+     "city": "Bethesda",
+     "state": "Maryland",
+     "zip": "20889",
+     "country": "United States",
+     "geoPoint": {
+      "lat": 38.98067,
+      "lon": -77.10026
+     }
+    },
+    {
+     "facility": "National Institutes of Health - Clinical Center, National Institute of Allergy and Infectious Diseases Laboratory Of Immunoregulation, Clinical Research Section",
+     "city": "Bethesda",
+     "state": "Maryland",
+     "zip": "20892-1504",
+     "country": "United States",
+     "geoPoint": {
+      "lat": 38.98067,
+      "lon": -77.10026
+     }
+    },
+    {
+     "facility": "Massachusetts General Hospital - Infectious Diseases",
+     "city": "Boston",
+     "state": "Massachusetts",
+     "zip": "02114-2621",
+     "country": "United States",
+     "geoPoint": {
+      "lat": 42.35843,
+      "lon": -71.05977
+     }
+    },
+    {
+     "facility": "University of Massachusetts Medical School - Infectious Diseases and Immunology",
+     "city": "Worcester",
+     "state": "Massachusetts",
+     "zip": "01655-0002",
+     "country": "United States",
+     "geoPoint": {
+      "lat": 42.26259,
+      "lon": -71.80229
+     }
+    },
+    {
+     "facility": "University of Minnesota Medical Center, Fairview - Infectious Diseases and International Medicine",
+     "city": "Minneapolis",
+     "state": "Minnesota",
+     "zip": "55455-0341",
+     "country": "United States",
+     "geoPoint": {
+      "lat": 44.97997,
+      "lon": -93.26384
+     }
+    },
+    {
+     "facility": "Saint Louis University - Center for Vaccine Development",
+     "city": "St Louis",
+     "state": "Missouri",
+     "zip": "63104-1015",
+     "country": "United States",
+     "geoPoint": {
+      "lat": 38.62727,
+      "lon": -90.19789
+     }
+    },
+    {
+     "facility": "University of Nebraska Medical Center - Infectious Diseases",
+     "city": "Omaha",
+     "state": "Nebraska",
+     "zip": "68105",
+     "country": "United States",
+     "geoPoint": {
+      "lat": 41.25626,
+      "lon": -95.94043
+     }
+    },
+    {
+     "facility": "New York University School of Medicine - Langone Medical Center - Microbiology - Parasitology",
+     "city": "New York",
+     "state": "New York",
+     "zip": "10016-6402",
+     "country": "United States",
+     "geoPoint": {
+      "lat": 40.71427,
+      "lon": -74.00597
+     }
+    }
+   ]
+  }
+ },
+ "hasResults": true
+}

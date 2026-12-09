@@ -1,0 +1,480 @@
+{
+ "totalCount": 81,
+ "studies": [
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT07595549",
+     "briefTitle": "A Study to Learn About the Study Medicine Called Berobenatide (PF-08653944) in People With Overweight or Obesity"
+    },
+    "statusModule": {
+     "overallStatus": "RECRUITING"
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Pfizer"
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Obesity",
+      "Overweight and/or Obesity",
+      "Overweight"
+     ]
+    },
+    "designModule": {
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 954
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "name": "PF-08653944"
+      },
+      {
+       "name": "Placebo"
+      }
+     ]
+    },
+    "contactsLocationsModule": {
+     "locations": [
+      {
+       "country": "United States"
+      },
+      {
+       "country": "United States"
+      },
+      {
+       "country": "United States"
+      },
+      {
+       "country": "United States"
+      },
+      {
+       "country": "United States"
+      },
+      {
+       "country": "United States"
+      },
+      {
+       "country": "United States"
+      },
+      {
+       "country": "United States"
+      },
+      {
+       "country": "United States"
+      },
+      {
+       "country": "United States"
+      },
+      {
+       "country": "United States"
+      },
+      {
+       "country": "United States"
+      },
+      {
+       "country": "United States"
+      },
+      {
+       "country": "United States"
+      },
+      {
+       "country": "United States"
+      },
+      {
+       "country": "United States"
+      },
+      {
+       "country": "United States"
+      },
+      {
+       "country": "United States"
+      },
+      {
+       "country": "United States"
+      },
+      {
+       "country": "United States"
+      },
+      {
+       "country": "United States"
+      },
+      {
+       "country": "United States"
+      },
+      {
+       "country": "United States"
+      },
+      {
+       "country": "United States"
+      },
+      {
+       "country": "United States"
+      },
+      {
+       "country": "United States"
+      },
+      {
+       "country": "United States"
+      },
+      {
+       "country": "United States"
+      },
+      {
+       "country": "United States"
+      },
+      {
+       "country": "United States"
+      },
+      {
+       "country": "United States"
+      },
+      {
+       "country": "United States"
+      },
+      {
+       "country": "United States"
+      },
+      {
+       "country": "United States"
+      },
+      {
+       "country": "United States"
+      },
+      {
+       "country": "Brazil"
+      },
+      {
+       "country": "Brazil"
+      },
+      {
+       "country": "Brazil"
+      },
+      {
+       "country": "Brazil"
+      },
+      {
+       "country": "Brazil"
+      },
+      {
+       "country": "Canada"
+      },
+      {
+       "country": "Canada"
+      },
+      {
+       "country": "Canada"
+      },
+      {
+       "country": "Canada"
+      },
+      {
+       "country": "Canada"
+      },
+      {
+       "country": "France"
+      },
+      {
+       "country": "France"
+      },
+      {
+       "country": "France"
+      },
+      {
+       "country": "Germany"
+      },
+      {
+       "country": "Germany"
+      },
+      {
+       "country": "Germany"
+      },
+      {
+       "country": "Italy"
+      },
+      {
+       "country": "Italy"
+      },
+      {
+       "country": "Italy"
+      },
+      {
+       "country": "Italy"
+      },
+      {
+       "country": "Italy"
+      },
+      {
+       "country": "Japan"
+      },
+      {
+       "country": "Japan"
+      },
+      {
+       "country": "Japan"
+      },
+      {
+       "country": "Japan"
+      },
+      {
+       "country": "Japan"
+      },
+      {
+       "country": "Mexico"
+      },
+      {
+       "country": "Mexico"
+      },
+      {
+       "country": "Mexico"
+      },
+      {
+       "country": "Mexico"
+      },
+      {
+       "country": "Poland"
+      },
+      {
+       "country": "Poland"
+      },
+      {
+       "country": "Poland"
+      },
+      {
+       "country": "Poland"
+      },
+      {
+       "country": "Poland"
+      },
+      {
+       "country": "South Korea"
+      },
+      {
+       "country": "South Korea"
+      },
+      {
+       "country": "South Korea"
+      },
+      {
+       "country": "South Korea"
+      },
+      {
+       "country": "South Korea"
+      },
+      {
+       "country": "Spain"
+      },
+      {
+       "country": "Spain"
+      },
+      {
+       "country": "Spain"
+      },
+      {
+       "country": "Spain"
+      },
+      {
+       "country": "Spain"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT07059377",
+     "briefTitle": "Semaglutide for Smoking Cessation in Patients With Diabetes"
+    },
+    "statusModule": {
+     "overallStatus": "RECRUITING"
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Ottawa Heart Institute Research Corporation"
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Diabetes Mellitus, Type 2",
+      "Nicotine Addiction",
+      "Tobacco Dependence"
+     ]
+    },
+    "designModule": {
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 100
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "name": "Semaglutide"
+      },
+      {
+       "name": "Nicotine replacement"
+      }
+     ]
+    },
+    "contactsLocationsModule": {
+     "locations": [
+      {
+       "country": "Canada"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT07082114",
+     "briefTitle": "A Phase 3 Study to Evaluate Efficacy and Safety of HDM1002 Tablets in Adults With Type 2 Diabetes Mellitus"
+    },
+    "statusModule": {
+     "overallStatus": "RECRUITING"
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Hangzhou Zhongmei Huadong Pharmaceutical Co., Ltd."
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Type 2 Diabetes"
+     ]
+    },
+    "designModule": {
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 800
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "name": "HDM1002 100 mg"
+      },
+      {
+       "name": "HDM1002 200 mg"
+      },
+      {
+       "name": "HDM1002 400 mg"
+      },
+      {
+       "name": "Dapagliflozin (DAPA)"
+      }
+     ]
+    },
+    "contactsLocationsModule": {
+     "locations": [
+      {
+       "country": "China"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT06361238",
+     "briefTitle": "Liraglutide in Preventing Delirium in Diabetic Elderly After Cardiac Surgery"
+    },
+    "statusModule": {
+     "overallStatus": "RECRUITING"
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "The Affiliated Nanjing Drum Tower Hospital of Nanjing University Medical School"
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Delirium, Postoperative"
+     ]
+    },
+    "designModule": {
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 260
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "name": "Liraglutide injection"
+      },
+      {
+       "name": "Placebo injection"
+      }
+     ]
+    },
+    "contactsLocationsModule": {
+     "locations": [
+      {
+       "country": "China"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT07428746",
+     "briefTitle": "Investigating the Impact of GLP-1 RA Therapy on Osteosarcopenia in Older Female Adults With Diabetes"
+    },
+    "statusModule": {
+     "overallStatus": "RECRUITING"
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Emory University"
+     }
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Diabetes Mellitus, Type 2"
+     ]
+    },
+    "designModule": {
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 20
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "name": "Semaglutide"
+      }
+     ]
+    },
+    "contactsLocationsModule": {
+     "locations": [
+      {
+       "country": "United States"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "nextPageToken": "ZVNj7o2Elu8o3lp9WdP5qqbumpOQJJxubfag1fAW"
+}

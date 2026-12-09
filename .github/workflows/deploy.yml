@@ -1,0 +1,30 @@
+name: Deploy (Cloudflare Workers)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["src/**", "package-lock.json", "wrangler.jsonc"]
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    # Runs only once the repository has the Cloudflare secrets.
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v5
+        if: env.CLOUDFLARE_API_TOKEN != ''
+      - uses: actions/setup-node@v5
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci && npm test && npx wrangler deploy
+        if: env.CLOUDFLARE_API_TOKEN != ''
+      - run: echo "CLOUDFLARE_API_TOKEN not set; skipping deploy."
+        if: env.CLOUDFLARE_API_TOKEN == ''
