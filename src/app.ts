@@ -17,6 +17,7 @@ import type { HttpOptions } from "./clients/http.js";
 import { type EventSink, requestMeta, safeSink } from "./events.js";
 import { clientIp, type LimitConfig, RateLimiter } from "./ratelimit.js";
 import { createServer, SERVER_INFO } from "./server.js";
+import { type TurnstileConfig, verifyTurnstile } from "./turnstile.js";
 import { PAGE } from "./ui.js";
 
 export interface AppConfig {
@@ -29,6 +30,8 @@ export interface AppConfig {
   openFdaApiKey?: string;
   /** Usage analytics; omitted = nothing recorded (e.g. on Workers). */
   events?: EventSink;
+  /** Human check on /api/chat; omitted = off. */
+  turnstile?: TurnstileConfig;
   http?: HttpOptions;
   heartbeatMs?: number;
 }
@@ -45,6 +48,10 @@ export function configFromEnv(env: Env): AppConfig {
     mcpLimits: { perIp: n("MCP_PER_IP_PER_MIN", 60), windowMs: 60_000, dailyCap: n("MCP_DAILY_CAP", 20_000) },
     trustProxy: env.TRUST_PROXY === "1",
     openFdaApiKey: env.OPENFDA_API_KEY || undefined,
+    turnstile:
+      env.TURNSTILE_SITEKEY && env.TURNSTILE_SECRET
+        ? { siteKey: env.TURNSTILE_SITEKEY, secret: env.TURNSTILE_SECRET }
+        : undefined,
   };
 }
 
@@ -90,7 +97,8 @@ export function createApp(cfg: AppConfig): Hono {
       // the demo page is one self-contained document with an inline script and style
       contentSecurityPolicy: {
         defaultSrc: ["'self'"],
-        scriptSrc: ["'self'", "'unsafe-inline'"],
+        scriptSrc: ["'self'", "'unsafe-inline'", "https://challenges.cloudflare.com"],
+        frameSrc: ["https://challenges.cloudflare.com"],
         styleSrc: ["'self'", "'unsafe-inline'"],
         imgSrc: ["'self'", "data:"],
         connectSrc: ["'self'"],
@@ -102,7 +110,7 @@ export function createApp(cfg: AppConfig): Hono {
 
   app.get("/", (c) => {
     events.record({ action: "page", ...requestMeta(c.req.raw.headers, ip(c.req.raw.headers)) });
-    return c.html(PAGE);
+    return c.html(PAGE.replace("__TS_KEY__", cfg.turnstile?.siteKey ?? ""));
   });
   app.get("/health", (c) => c.json({ ok: true }));
   app.get("/info", (c) => {
@@ -167,6 +175,10 @@ export function createApp(cfg: AppConfig): Hono {
     const question = typeof body.question === "string" ? body.question.trim() : "";
     if (question.length < 3 || question.length > 600) {
       return c.json({ error: "Ask a question between 3 and 600 characters." }, 400);
+    }
+    if (cfg.turnstile) {
+      const human = await verifyTurnstile(cfg.turnstile, c.req.header("cf-turnstile-response"), ip(c.req.raw.headers));
+      if (!human) return c.json({ error: "Security check not passed yet. Wait a moment and ask again." }, 403);
     }
     const limit = chatLimiter.check(ip(c.req.raw.headers));
     if (!limit.ok) return c.json({ error: limit.reason }, 429, { "retry-after": String(limit.retryAfterS) });

@@ -1,5 +1,7 @@
 // Demo page. Plain HTML + JS, no build step, so the same app serves it on Node and Workers.
 // (The embedded script avoids backticks and template placeholders on purpose.)
+import { TURNSTILE_CLIENT } from "./turnstile.js";
+
 export const PAGE = /* html */ `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -93,7 +95,7 @@ export const PAGE = /* html */ `<!DOCTYPE html>
     <div class="panel">
       <div class="row">
         <textarea id="q" rows="2" maxlength="600" placeholder="e.g. Find recruiting phase 3 trials for type 2 diabetes in Greece"></textarea>
-        <button class="btn" id="ask">Ask</button>
+        <button class="btn" id="ask">Ask</button><div id="ts"></div>
       </div>
       <div class="chips" id="examples"></div>
     </div>
@@ -136,6 +138,7 @@ export const PAGE = /* html */ `<!DOCTYPE html>
 </main>
 
 <script>
+${TURNSTILE_CLIENT}
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var EXAMPLES = [
@@ -246,8 +249,8 @@ export const PAGE = /* html */ `<!DOCTYPE html>
     $("thinking").hidden = false;
     var started = Date.now();
     try {
-      var res = await fetch("/api/chat", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ question: q }) });
-      if (!res.ok) { var err = await res.json().catch(function () { return {}; }); throw new Error(err.error || ("HTTP " + res.status)); }
+      var res = await fetch("/api/chat", { method: "POST", headers: Object.assign({ "content-type": "application/json" }, tsHeader()), body: JSON.stringify({ question: q }) });
+      if (!res.ok) { if (!/json/.test(res.headers.get("content-type") || "")) { $("ask-error").textContent = "Your session check expired. Reloading the page..."; $("ask-error").hidden = false; setTimeout(function () { location.reload(); }, 1500); return; } var err = await res.json().catch(function () { return {}; }); throw new Error(err.error || ("HTTP " + res.status)); }
       var reader = res.body.getReader(), dec = new TextDecoder(), buf = "";
       while (true) {
         var chunk = await reader.read();
