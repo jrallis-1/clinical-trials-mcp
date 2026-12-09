@@ -23,6 +23,9 @@ export interface AppConfig {
   chatLimits: LimitConfig;
   mcpLimits: LimitConfig;
   trustProxy: boolean;
+  /** Read the client IP from this one header only (Workers: cf-connecting-ip, set by Cloudflare). */
+  ipHeader?: string;
+  openFdaApiKey?: string;
   http?: HttpOptions;
   heartbeatMs?: number;
 }
@@ -38,11 +41,12 @@ export function configFromEnv(env: Env): AppConfig {
     chatLimits: { perIp: n("CHAT_PER_IP_PER_HOUR", 20), windowMs: 3_600_000, dailyCap: n("CHAT_DAILY_CAP", 300) },
     mcpLimits: { perIp: n("MCP_PER_IP_PER_MIN", 60), windowMs: 60_000, dailyCap: n("MCP_DAILY_CAP", 20_000) },
     trustProxy: env.TRUST_PROXY === "1",
+    openFdaApiKey: env.OPENFDA_API_KEY || undefined,
   };
 }
 
-async function connectedClient(http?: HttpOptions): Promise<Client> {
-  const server = createServer(http);
+async function connectedClient(http?: HttpOptions, openFdaApiKey?: string): Promise<Client> {
+  const server = createServer(http, openFdaApiKey);
   const client = new Client({ name: "demo-agent", version: SERVER_INFO.version });
   const [a, b] = InMemoryTransport.createLinkedPair();
   await Promise.all([server.connect(b), client.connect(a)]);
@@ -53,7 +57,8 @@ export function createApp(cfg: AppConfig): Hono {
   const app = new Hono();
   const chatLimiter = new RateLimiter(cfg.chatLimits);
   const mcpLimiter = new RateLimiter(cfg.mcpLimits);
-  const ip = (headers: Headers) => clientIp(headers, cfg.trustProxy);
+  const ip = (headers: Headers) =>
+    cfg.ipHeader ? (headers.get(cfg.ipHeader) ?? "unknown") : clientIp(headers, cfg.trustProxy);
 
   app.use(
     "/mcp",
@@ -113,7 +118,7 @@ export function createApp(cfg: AppConfig): Hono {
       const limit = mcpLimiter.check(ip(c.req.raw.headers));
       if (!limit.ok) return c.json({ error: limit.reason }, 429, { "retry-after": String(limit.retryAfterS) });
     }
-    const server = createServer(cfg.http);
+    const server = createServer(cfg.http, cfg.openFdaApiKey);
     const transport = new WebStandardStreamableHTTPServerTransport({
       sessionIdGenerator: undefined,
       enableJsonResponse: true,
@@ -146,7 +151,7 @@ export function createApp(cfg: AppConfig): Hono {
       const abort = new AbortController();
       out.onAbort(() => abort.abort());
       try {
-        const client = await connectedClient(cfg.http);
+        const client = await connectedClient(cfg.http, cfg.openFdaApiKey);
         await runAgent({ question, client, gemini, onEvent: send, signal: abort.signal });
         await client.close();
       } catch (err) {

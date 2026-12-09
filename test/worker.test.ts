@@ -88,3 +88,19 @@ describe("HTTP hardening", () => {
     expect((await call("2.2.2.2")).status).toBe(429); // rotating the spoofable header does not help
   });
 });
+
+describe("Workers mode", () => {
+  it("reads only cf-connecting-ip, so client-sent X-Real-IP cannot dodge limits", async () => {
+    const app = createApp(
+      base({
+        trustProxy: true,
+        ipHeader: "cf-connecting-ip",
+        mcpLimits: { perIp: 1, windowMs: 60_000, dailyCap: 100 },
+      }),
+    );
+    const call = (fake: string) =>
+      rpc(app, { jsonrpc: "2.0", id: 1, method: "tools/list" }, { "cf-connecting-ip": "9.9.9.9", "x-real-ip": fake });
+    expect((await call("1.1.1.1")).status).toBe(200);
+    expect((await call("2.2.2.2")).status).toBe(429);
+  });
+});

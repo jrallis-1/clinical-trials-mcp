@@ -9,7 +9,8 @@ let app: Hono | undefined;
 
 export default {
   fetch(request: Request, env: Record<string, string | undefined>, ctx: unknown) {
-    app ??= createApp({ ...configFromEnv(env), trustProxy: true });
+    // on Workers there is no nginx: only Cloudflare's own header can be trusted
+    app ??= createApp({ ...configFromEnv(env), trustProxy: true, ipHeader: "cf-connecting-ip" });
     return app.fetch(request, env, ctx as never);
   },
 };
