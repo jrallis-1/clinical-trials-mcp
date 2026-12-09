@@ -21,7 +21,8 @@ export type AgentEvent =
   | { type: "error"; message: string };
 
 const SYSTEM = `You help people explore public clinical research data with tools for ClinicalTrials.gov and FDA drug labels.
-- Use the tools; never invent trial ids, numbers or label text.
+- State only facts that came from tool results in this conversation. Never answer from memory: if you have not called a tool yet, call one. If the tools did not return it, say it was not found.
+- Never invent trial ids, numbers or label text.
 - Cite what you used: trial URLs (https://clinicaltrials.gov/study/NCT...) and label links.
 - For eligibility, use check_eligibility and say clearly it is a pre-screen; the study team decides.
 - Never ask for names or other identifiers. Age, sex and healthy-volunteer status are enough.
@@ -48,7 +49,7 @@ interface GeminiResponse {
   error?: { message?: string };
 }
 
-async function callGemini(cfg: GeminiConfig, body: unknown): Promise<GeminiResponse> {
+async function callGemini(cfg: GeminiConfig, signal: AbortSignal | undefined, body: unknown): Promise<GeminiResponse> {
   const doFetch = cfg.fetch ?? fetch;
   const res = await doFetch(
     `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cfg.model)}:generateContent`,
@@ -56,7 +57,7 @@ async function callGemini(cfg: GeminiConfig, body: unknown): Promise<GeminiRespo
       method: "POST",
       headers: { "content-type": "application/json", "x-goog-api-key": cfg.apiKey },
       body: JSON.stringify(body),
-      signal: AbortSignal.timeout(45_000),
+      signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(45_000)]) : AbortSignal.timeout(45_000),
     },
   );
   const data = (await res.json()) as GeminiResponse;
@@ -78,6 +79,7 @@ export interface AgentOptions {
   maxSteps?: number;
   maxOutputTokens?: number;
   onEvent: (e: AgentEvent) => void | Promise<void>;
+  signal?: AbortSignal;
 }
 
 export async function runAgent(o: AgentOptions): Promise<void> {
@@ -93,12 +95,15 @@ export async function runAgent(o: AgentOptions): Promise<void> {
   let tokens = 0;
 
   for (let step = 1; step <= maxSteps + 1; step++) {
+    if (o.signal?.aborted) return;
     const lastRound = step > maxSteps;
-    const data = await callGemini(o.gemini, {
+    const data = await callGemini(o.gemini, o.signal, {
       systemInstruction: { parts: [{ text: SYSTEM }] },
       contents,
       // on the last round tools are withheld, so the model must answer with what it has
       ...(lastRound ? {} : { tools: [{ functionDeclarations }] }),
+      // the first round must use a tool, so answers start from data rather than memory
+      ...(step === 1 ? { toolConfig: { functionCallingConfig: { mode: "ANY" } } } : {}),
       generationConfig: {
         temperature: 0,
         maxOutputTokens: o.maxOutputTokens ?? 2048,
@@ -150,4 +155,5 @@ export async function runAgent(o: AgentOptions): Promise<void> {
     }
     contents.push({ role: "user", parts: responses });
   }
+  await o.onEvent({ type: "error", message: "The agent stopped without a final answer." });
 }

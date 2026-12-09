@@ -62,11 +62,12 @@ export interface DrugLabel {
   totalMatches: number;
 }
 
-export function buildLabelSearchUrl(name: string, limit = 10): string {
+export function buildLabelSearchUrl(name: string, limit = 25, apiKey?: string): string {
   // openFDA treats `+` between clauses as OR; phrases are quoted.
   const phrase = `"${name.replace(/"/g, "")}"`;
   const clauses = [`openfda.generic_name:${phrase}`, `openfda.brand_name:${phrase}`].map(encodeURIComponent);
-  return `${BASE}?search=${clauses.join("+")}&limit=${limit}`;
+  const key = apiKey ? `&api_key=${encodeURIComponent(apiKey)}` : "";
+  return `${BASE}?search=${clauses.join("+")}&limit=${limit}${key}`;
 }
 
 /**
@@ -106,10 +107,13 @@ const formatDate = (yyyymmdd?: string) =>
     : yyyymmdd;
 
 export class OpenFdaClient {
-  constructor(private readonly http: HttpOptions = {}) {}
+  constructor(
+    private readonly http: HttpOptions = {},
+    private readonly apiKey?: string,
+  ) {}
 
   async label(name: string, sections: LabelSection[], maxChars: number): Promise<DrugLabel> {
-    const raw = await getJson<RawLabelResponse>(buildLabelSearchUrl(name), SOURCE, this.http);
+    const raw = await getJson<RawLabelResponse>(buildLabelSearchUrl(name, 25, this.apiKey), SOURCE, this.http);
     const results = raw.results ?? [];
     const best = pickBestLabel(results, name);
     if (!best) throw new Error(`openFDA: no label found for "${name}"`);

@@ -53,7 +53,7 @@ describe("HTTP app", () => {
 
   it("rate limits /mcp per client IP behind a trusted proxy", async () => {
     const app = createApp(base({ trustProxy: true, mcpLimits: { perIp: 2, windowMs: 60_000, dailyCap: 100 } }));
-    const call = (ip: string) => rpc(app, { jsonrpc: "2.0", id: 1, method: "tools/list" }, { "cf-connecting-ip": ip });
+    const call = (ip: string) => rpc(app, { jsonrpc: "2.0", id: 1, method: "tools/list" }, { "x-real-ip": ip });
     expect((await call("1.1.1.1")).status).toBe(200);
     expect((await call("1.1.1.1")).status).toBe(200);
     const limited = await call("1.1.1.1");
@@ -68,5 +68,23 @@ describe("HTTP app", () => {
       body: JSON.stringify({ question: "hello there" }),
     });
     expect(res.status).toBe(503);
+  });
+});
+
+describe("HTTP hardening", () => {
+  it("rejects JSON-RPC batches so one POST is one rate-limited call", async () => {
+    const res = await rpc(createApp(base()), [
+      { jsonrpc: "2.0", id: 1, method: "tools/list" },
+      { jsonrpc: "2.0", id: 2, method: "tools/list" },
+    ]);
+    expect(res.status).toBe(400);
+  });
+
+  it("prefers the proxy's X-Real-IP over a client-sendable CF-Connecting-IP", async () => {
+    const app = createApp(base({ trustProxy: true, mcpLimits: { perIp: 1, windowMs: 60_000, dailyCap: 100 } }));
+    const call = (spoof: string) =>
+      rpc(app, { jsonrpc: "2.0", id: 1, method: "tools/list" }, { "x-real-ip": "5.5.5.5", "cf-connecting-ip": spoof });
+    expect((await call("1.1.1.1")).status).toBe(200);
+    expect((await call("2.2.2.2")).status).toBe(429); // rotating the spoofable header does not help
   });
 });

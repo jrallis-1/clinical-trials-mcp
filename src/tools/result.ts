@@ -12,7 +12,11 @@ export function ok<T extends object>(data: T): CallToolResult {
 /** Errors go back to the model as tool results it can act on, not as protocol errors. */
 export function fail(err: unknown): CallToolResult {
   let message: string;
-  if (err instanceof NotFoundError) message = `${err.source}: nothing found. Check the id or try a broader search.`;
+  if (err instanceof NotFoundError)
+    message =
+      err.source === "openFDA"
+        ? "openFDA: no label found for that name. Try the generic or brand name."
+        : `${err.source}: nothing found. Check the NCT id or try a broader search.`;
   else if (err instanceof UpstreamError)
     message = `${err.source} is unavailable right now (${err.message}). Try again shortly.`;
   else message = err instanceof Error ? err.message : String(err);

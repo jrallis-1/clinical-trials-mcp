@@ -6,6 +6,10 @@ export const PAGE = /* html */ `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>clinical-trials-mcp · demo</title>
+<meta name="description" content="An MCP server over ClinicalTrials.gov and FDA drug labels, with a Gemini agent that uses it live.">
+<meta property="og:title" content="clinical-trials-mcp">
+<meta property="og:description" content="MCP server + live agent demo over ClinicalTrials.gov and openFDA.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%223%22 fill=%22%230f766e%22/%3E%3Cpath d=%22M7 3h2v4h4v2H9v4H7V9H3V7h4z%22 fill=%22white%22/%3E%3C/svg%3E">
 <style>
   :root {
     --bg: #f6f8f8; --panel: #ffffff; --ink: #14212b; --muted: #5b6b76; --line: #dde5e8;
@@ -169,7 +173,8 @@ export const PAGE = /* html */ `<!DOCTYPE html>
   }
 
   function md(text) {
-    var lines = esc(text).split(/\\n/);
+    // drop backslash escapes (\\* \\# \\> and stray ones like \\Note) so they do not show up as text
+    var lines = esc(text.replace(/\\\\(.)/g, "$1")).split(/\\n/);
     var html = "", inList = false, table = null;
     function flushTable() {
       if (!table) return;
@@ -298,7 +303,7 @@ export const PAGE = /* html */ `<!DOCTYPE html>
     try {
       var r = await rpc("tools/call", { name: $("tool").value, arguments: args });
       $("rpc-req").textContent = JSON.stringify(r.req, null, 2);
-      $("rpc-res").textContent = r.status === 429 ? JSON.stringify(r.body, null, 2) : JSON.stringify(r.body, null, 2);
+      $("rpc-res").textContent = JSON.stringify(r.body, null, 2);
     } catch (e) { $("rpc-res").textContent = e.message; }
     $("call").disabled = false;
   };

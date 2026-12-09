@@ -10,6 +10,7 @@ import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
+import { secureHeaders } from "hono/secure-headers";
 import { stream } from "hono/streaming";
 import { type AgentEvent, type GeminiConfig, runAgent } from "./agent.js";
 import type { HttpOptions } from "./clients/http.js";
@@ -64,6 +65,22 @@ export function createApp(cfg: AppConfig): Hono {
     }),
   );
 
+  app.use(
+    "*",
+    secureHeaders({
+      // the demo page is one self-contained document with an inline script and style
+      contentSecurityPolicy: {
+        defaultSrc: ["'self'"],
+        scriptSrc: ["'self'", "'unsafe-inline'"],
+        styleSrc: ["'self'", "'unsafe-inline'"],
+        imgSrc: ["'self'", "data:"],
+        connectSrc: ["'self'"],
+        frameAncestors: ["'none'"],
+      },
+      crossOriginResourcePolicy: false, // /mcp is meant to be called from other origins
+    }),
+  );
+
   app.get("/", (c) => c.html(PAGE));
   app.get("/health", (c) => c.json({ ok: true }));
   app.get("/info", (c) => {
@@ -82,6 +99,17 @@ export function createApp(cfg: AppConfig): Hono {
 
   app.all("/mcp", async (c) => {
     if (c.req.method === "POST") {
+      // JSON-RPC batches were removed from MCP (2025-06-18); refusing them keeps one POST = one call
+      const body = await c.req.raw
+        .clone()
+        .json()
+        .catch(() => null);
+      if (Array.isArray(body)) {
+        return c.json(
+          { jsonrpc: "2.0", id: null, error: { code: -32600, message: "Batch requests are not supported" } },
+          400,
+        );
+      }
       const limit = mcpLimiter.check(ip(c.req.raw.headers));
       if (!limit.ok) return c.json({ error: limit.reason }, 429, { "retry-after": String(limit.retryAfterS) });
     }
@@ -114,9 +142,12 @@ export function createApp(cfg: AppConfig): Hono {
       };
       // proxies (Cloudflare caps a request at 100 s without bytes) must see traffic regularly
       const heartbeat = setInterval(() => void send({ type: "ping" }), cfg.heartbeatMs ?? 15_000);
+      // stop spending model calls when the visitor closes the page
+      const abort = new AbortController();
+      out.onAbort(() => abort.abort());
       try {
         const client = await connectedClient(cfg.http);
-        await runAgent({ question, client, gemini, onEvent: send });
+        await runAgent({ question, client, gemini, onEvent: send, signal: abort.signal });
         await client.close();
       } catch (err) {
         await send({ type: "error", message: err instanceof Error ? err.message : String(err) });

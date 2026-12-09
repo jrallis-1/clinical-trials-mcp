@@ -84,3 +84,11 @@ describe("prescreen", () => {
     expect(r.verdict).toBe("possibly_eligible");
   });
 });
+
+describe("splitCriteria with 'Key' headers", () => {
+  it("recognises Key Inclusion / Key Exclusion Criteria (common in industry trials)", () => {
+    const text =
+      "Key Inclusion Criteria:\n\n* Adults 18-75\n\nKey Exclusion Criteria:\n\n* Prior GLP-1 use\n* Pregnancy";
+    expect(splitCriteria(text)).toEqual({ inclusion: ["Adults 18-75"], exclusion: ["Prior GLP-1 use", "Pregnancy"] });
+  });
+});

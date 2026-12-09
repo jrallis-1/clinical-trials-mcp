@@ -60,11 +60,12 @@ export function splitCriteria(text: string | undefined): { inclusion: string[]; 
   for (const rawLine of text.replace(/\\([<>=])/g, "$1").split(/\r?\n/)) {
     const line = rawLine.trim();
     if (!line) continue;
-    if (/^inclusion criteria\b/i.test(line)) {
+    // also "Key Inclusion Criteria", "Main Exclusion Criteria" (thousands of records use these)
+    if (/^(?:key\s+|main\s+|major\s+)?inclusion criteria\b/i.test(line)) {
       bucket = result.inclusion;
       continue;
     }
-    if (/^exclusion criteria\b/i.test(line)) {
+    if (/^(?:key\s+|main\s+|major\s+)?exclusion criteria\b/i.test(line)) {
       bucket = result.exclusion;
       continue;
     }
@@ -122,7 +123,11 @@ export function prescreen(el: Eligibility, patient: PatientProfile): PrescreenRe
     checks.push({ criterion: "healthy_volunteers", result: "pass", detail: "Compatible" });
   }
 
-  const { inclusion, exclusion } = splitCriteria(el.criteria);
+  // bounded payloads: some records list 60+ criteria
+  const clipList = (xs: string[]) => xs.slice(0, 40).map((x) => (x.length > 400 ? `${x.slice(0, 400)}…` : x));
+  const split = splitCriteria(el.criteria);
+  const inclusion = clipList(split.inclusion);
+  const exclusion = clipList(split.exclusion);
   const failed = checks.some((c) => c.result === "fail");
   return {
     verdict: failed ? "not_eligible" : "possibly_eligible",

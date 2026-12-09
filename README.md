@@ -86,7 +86,7 @@ drug_label (1587 ms)         Ozempic (SEMAGLUTIDE), label 2026-07-30
 - **The model's turn is replayed verbatim,** so Gemini's thought signatures survive multi-step tool use.
 - **Steps stream to the browser as NDJSON.** A 15 s heartbeat keeps proxies with request time limits (Cloudflare: 100 s) from cutting the stream.
 
-**Protecting a public demo:** the LLM bill is what needs protecting. `/api/chat` allows 20 questions per IP per hour and 300 per day in total; `/mcp` allows 60 calls per IP per minute. Behind a proxy, the client IP comes from `cf-connecting-ip` / `x-real-ip` (`TRUST_PROXY=1`). Limits live in memory, which suits a single instance; more instances would need Redis or proxy rules. All limits are environment variables (see `.env.example`).
+**Protecting a public demo:** the LLM bill is what needs protecting. `/api/chat` allows 20 questions per IP per hour and 300 per day in total; `/mcp` allows 60 calls per IP per minute. Behind a proxy (`TRUST_PROXY=1`), the client IP comes from the proxy's headers. Limits live in memory, which suits a single instance; more instances would need Redis or proxy rules. Headers set by our own proxy (`X-Real-IP`, `X-Forwarded-For`) are trusted ahead of `CF-Connecting-IP`, which a client could send directly, and JSON-RPC batches are refused so one POST is one call. The agent stops calling the model when the visitor disconnects, and its first round must use a tool, so answers start from data. All limits are environment variables (see `.env.example`).
 
 ## Architecture
 
@@ -155,6 +155,8 @@ docker run -p 8787:8787 --env-file .env clinical-trials-mcp     # UI on :8787, M
 The live demo runs this way on a VPS behind nginx and Cloudflare, with `TRUST_PROXY=1`.
 
 **Cloudflare Workers:**
+
+On Workers the in-memory rate limiter is per isolate, so its limits are approximate. For a public Workers deploy, add Cloudflare's rate-limiting binding or WAF rules.
 
 ```bash
 npx wrangler login

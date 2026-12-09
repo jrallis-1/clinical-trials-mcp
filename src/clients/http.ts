@@ -45,6 +45,7 @@ export async function getJson<T>(url: string, source: string, opts: HttpOptions 
       }
       if (res.status === 429 || res.status >= 500) {
         lastError = new UpstreamError(`${source}: HTTP ${res.status}`, res.status, source);
+        if (attempt < retries) await new Promise((r) => setTimeout(r, 400 * (attempt + 1)));
         continue;
       }
       if (!res.ok) {
